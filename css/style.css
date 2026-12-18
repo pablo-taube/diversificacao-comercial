@@ -1,0 +1,43 @@
+body {
+  background-color: #FFFFFF;
+  color: #0F172A;
+  font-family: 'Inter', sans-serif;
+}
+
+.nav-item.active {
+  background-color: #EEF4FF;
+  color: #1142D4;
+  font-weight: 600;
+}
+
+.card-accent {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid #E2E8F0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-accent:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+}
+
+.card-accent::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+}
+
+.accent-green::before { background: #009E73; }
+.accent-blue::before { background: #0284C7; }
+.accent-purple::before { background: #7C3AED; }
+.accent-amber::before { background: #D55E00; }
+.accent-red::before { background: #E11D48; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
