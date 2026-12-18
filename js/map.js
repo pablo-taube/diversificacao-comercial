@@ -56,6 +56,13 @@ const COUNTRY_COORDS = {
   '352': [-19.0, 65.0]    // Islândia
 };
 
+// Aliases: códigos do UN Comtrade que diferem do ISO numérico
+COUNTRY_COORDS['251'] = COUNTRY_COORDS['250']; // França
+COUNTRY_COORDS['381'] = COUNTRY_COORDS['380']; // Itália
+COUNTRY_COORDS['579'] = COUNTRY_COORDS['578']; // Noruega
+COUNTRY_COORDS['757'] = COUNTRY_COORDS['756']; // Suíça
+COUNTRY_COORDS['699'] = COUNTRY_COORDS['356']; // Índia
+
 // Agrupa aggregatedItems por CD_REPORTER
 function groupItemsByCountry(items) {
   const byCountry = new Map();
@@ -150,13 +157,21 @@ async function renderWorldPieMap(items) {
   const el = document.getElementById('world-pie-map');
   if (!el) return;
 
+  try {
+    await ensureWorldMapRegistered(); // definido em chart.js
+  } catch (err) {
+    console.error(err);
+    el.innerHTML = '<div style="padding:24px;color:#991B1B;font-size:13px">Não foi possível carregar o mapa-múndi (world-atlas). Verifique a conexão.</div>';
+    return;
+  }
+
   if (!mapChartInstance) {
     mapChartInstance = echarts.init(el);
-    // Carrega GeoJSON mundial uma única vez
-    const res = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
-    const topology = await res.json();
-    const geoJson = topojson.feature(topology, topology.objects.countries);
-    echarts.registerMap('world-atlas', geoJson);
+    mapChartInstance.on('click', (params) => {
+      if (params.data && params.data._countryData) {
+        renderCountryDetail(params.data._countryData);
+      }
+    });
   }
 
   const countries = groupItemsByCountry(items);
@@ -175,10 +190,7 @@ async function renderWorldPieMap(items) {
         radius: radius,
         label: { show: false },
         labelLine: { show: false },
-        itemStyle: {
-          borderColor: '#ffffff',
-          borderWidth: 1
-        },
+        itemStyle: { borderColor: '#ffffff', borderWidth: 1 },
         tooltip: {
           trigger: 'item',
           formatter: (p) => `
@@ -203,13 +215,10 @@ async function renderWorldPieMap(items) {
     backgroundColor: '#e2e8f0',
     tooltip: { trigger: 'item' },
     geo: {
-      map: 'world',
+      map: 'world-atlas',
       roam: true,
       zoom: 1.2,
-      itemStyle: {
-        areaColor: '#f8fafc',
-        borderColor: '#cbd5e1'
-      },
+      itemStyle: { areaColor: '#f8fafc', borderColor: '#cbd5e1' },
       emphasis: {
         itemStyle: { areaColor: '#f1f5f9' },
         label: { show: false }
@@ -217,14 +226,6 @@ async function renderWorldPieMap(items) {
     },
     series: pieSeries
   }, true);
-
-  // Evento de clique na pizza do país
-  mapChartInstance.off('click');
-  mapChartInstance.on('click', (params) => {
-    if (params.data && params.data._countryData) {
-      renderCountryDetail(params.data._countryData);
-    }
-  });
 }
 
 function resizeWorldMap() {

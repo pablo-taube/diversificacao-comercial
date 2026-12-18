@@ -1,18 +1,31 @@
 let chartInstance = null;
-let worldGeoJsonLoaded = false;
+let worldMapPromise = null;
 
-async function ensureWorldMapRegistered() {
-  if (worldGeoJsonLoaded) return;
-  const resp = await fetch('https://cdn.jsdelivr.net/npm/echarts@5.5.0/map/json/world.json');
-  const worldJson = await resp.json();
-  echarts.registerMap('world', worldJson);
-  worldGeoJsonLoaded = true;
+// Registra UMA única vez o mapa-múndi (world-atlas) para todos os gráficos
+function ensureWorldMapRegistered() {
+  if (!worldMapPromise) {
+    worldMapPromise = fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+      .then(r => {
+        if (!r.ok) throw new Error('Falha ao baixar world-atlas: ' + r.status);
+        return r.json();
+      })
+      .then(topology => {
+        const geoJson = topojson.feature(topology, topology.objects.countries);
+        echarts.registerMap('world-atlas', geoJson);
+      })
+      .catch(err => {
+        worldMapPromise = null; // permite tentar de novo
+        throw err;
+      });
+  }
+  return worldMapPromise;
 }
 
-// Normaliza nomes do Reporters.xlsx para casar com o world.json do ECharts
+// Normaliza nomes do Reporters.xlsx para os nomes do world-atlas
 const NAME_MAP = {
-  'USA': 'United States',
-  'United States of America': 'United States',
+  'USA': 'United States of America',
+  'United States of America': 'United States of America',
+  'United States': 'United States of America',
   'Russian Federation': 'Russia',
   'Rep. of Korea': 'South Korea',
   'Türkiye': 'Turkey',
@@ -20,12 +33,14 @@ const NAME_MAP = {
   'Iran (Islamic Rep. of)': 'Iran',
   'Bolivia (Plurinational State of)': 'Bolivia',
   'United Rep. of Tanzania': 'Tanzania',
-  'Egypt': 'Egypt',
-  'China, Hong Kong SAR': 'Hong Kong',
-  'Czechia': 'Czech Rep.',
+  'Czechia': 'Czechia',
   'Bosnia Herzegovina': 'Bosnia and Herz.',
   'Dominican Rep.': 'Dominican Rep.'
 };
+
+function toMapName(reporterName) {
+  return NAME_MAP[reporterName] || reporterName;
+}
 
 function toMapName(reporterName) {
   return NAME_MAP[reporterName] || reporterName;
@@ -109,10 +124,10 @@ async function renderQuadrantChart(items, onSelectItem) {
         `;
       }
     },
-    series: [{
+        series: [{
       name: 'Diversificação Comercial',
       type: 'map',
-      map: 'world',
+      map: 'world-atlas',   // <-- era 'world'
       roam: true,
       emphasis: {
         label: { show: false },

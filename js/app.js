@@ -250,29 +250,8 @@ function setValueField(field) {
   computeMetrics();
   renderVisaoGeral();
   renderDetailPanel(selectedItem);
-  if (document.getElementById('tab-mercado') && !document.getElementById('tab-mercado').classList.contains('hidden')) {
+  if (!document.getElementById('tab-mercado').classList.contains('hidden')) {
     renderWorldPieMap(aggregatedItems);
-    renderQuadrantChart(aggregatedItems, (item) => {
-      selectedItem = item;
-      renderDetailPanel(selectedItem);
-    });
-  }
-  renderPartnersTable();
-}
-
-function setValueField(field) {
-  currentValueField = field;
-  document.getElementById('btn-cif').className = field === 'VL_CIF'
-    ? 'px-3 py-1 rounded-md bg-white font-semibold shadow-sm text-slate-900'
-    : 'px-3 py-1 rounded-md font-medium text-slate-500';
-  document.getElementById('btn-fob').className = field === 'VL_FOB'
-    ? 'px-3 py-1 rounded-md bg-white font-semibold shadow-sm text-slate-900'
-    : 'px-3 py-1 rounded-md font-medium text-slate-500';
-
-  computeMetrics();
-  renderVisaoGeral();
-  renderDetailPanel(selectedItem);
-  if (document.getElementById('tab-mercado') && !document.getElementById('tab-mercado').classList.contains('hidden')) {
     renderQuadrantChart(aggregatedItems, (item) => {
       selectedItem = item;
       renderDetailPanel(selectedItem);
