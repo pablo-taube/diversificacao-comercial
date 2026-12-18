@@ -1,0 +1,45 @@
+name: Atualizar Base Parquet
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'data/Importacoes_Todos_Quadrantes_2020.parquet'
+      - 'data/Importacoes_Todos_Quadrantes_2025.parquet'
+      - 'scripts/converter_parquet.py'
+  workflow_dispatch: # Permite rodar manualmente com 1 clique na aba Actions do GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  build-parquet:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar bibliotecas necessárias
+        run: pip install pandas pyarrow
+
+      - name: Executar script de conversão e agregação
+        run: python scripts/converter_parquet.py
+
+      - name: Salvar novo fato_comercio_sh6.parquet no repositório
+        run: |
+          git config --global user.name "GitHub Actions Bot"
+          git config --global user.email "actions@github.com"
+          git add data/fato_comercio_sh6.parquet
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto: atualiza fato_comercio_sh6.parquet"
+            git push
+          else
+            echo "Nenhuma alteração detectada no arquivo parquet."
+          fi
