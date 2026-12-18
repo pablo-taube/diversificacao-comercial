@@ -1,8 +1,8 @@
 import pandas as pd
 
 # 1. Lê os dois arquivos Parquet existentes
-df_2020 = pd.read_parquet("data/dados_2020.parquet")
-df_2025 = pd.read_parquet("data/dados_2025.parquet")
+df_2020 = pd.read_parquet("data/Importacoes_Todos_Quadrantes_2020.parquet")
+df_2025 = pd.read_parquet("data/Importacoes_Todos_Quadrantes_2025.parquet")
 
 # Garante a identificação do ano caso não esteja preenchida
 df_2020["NR_YEAR"] = 2020
