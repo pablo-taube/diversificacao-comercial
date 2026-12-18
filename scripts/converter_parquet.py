@@ -14,10 +14,19 @@ df = pd.concat([df_2020, df_2025], ignore_index=True)
 # 3. Filtra apenas importações (CD_FLOW = 'M')
 df = df[df["CD_FLOW"].astype(str).str.strip() == "M"].copy()
 
-# 4. Garante tipagem correta: códigos como texto e CD_CMD com 6 dígitos (zeros à esquerda)
+# 4. Garante tipagem correta: códigos como texto sem ".0" e com zeros à esquerda
 for col in ["CD_CMD", "CD_REPORTER", "CD_PARTNER", "CD_PARTNER2", "CD_FLOW"]:
     if col in df.columns:
-        df[col] = df[col].astype(str).str.strip()
+        df[col] = (
+            df[col]
+            .astype(str)
+            .str.strip()
+            .str.replace(r"\.0$", "", regex=True)
+        )
+
+df["CD_CMD"] = df["CD_CMD"].str.zfill(6)
+df["CD_REPORTER"] = df["CD_REPORTER"].str.zfill(3)
+df["CD_PARTNER"] = df["CD_PARTNER"].str.zfill(3)
 
 df["CD_CMD"] = df["CD_CMD"].str.zfill(6)
 
