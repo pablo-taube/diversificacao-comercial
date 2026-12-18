@@ -3,6 +3,7 @@ const PARAMS = {
   BRASIL_CODE: '076',
   PART_ZERO: 0.0005, // 0,05%
   PART_ALTA: 0.10,   // 10,0%
+  MAT_PP: 0.05,      // 0,05 p.p.
   LIM_REL: -0.05     // -5,0%
 };
 

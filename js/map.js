@@ -156,7 +156,7 @@ async function renderWorldPieMap(items) {
     const res = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
     const topology = await res.json();
     const geoJson = topojson.feature(topology, topology.objects.countries);
-    echarts.registerMap('world', geoJson);
+    echarts.registerMap('world-atlas', geoJson);
   }
 
   const countries = groupItemsByCountry(items);

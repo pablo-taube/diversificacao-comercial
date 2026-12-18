@@ -17,8 +17,9 @@ const fmtPct = (v, sign = false) => {
 // Classificação estratégica
 function classify(p20, p25) {
   if (p20 < PARAMS.PART_ZERO && p25 < PARAMS.PART_ZERO) return 'Abertura';
+  const varPP = (p25 - p20) * 100;
   const relVar = p20 > 0 ? (p25 / p20) - 1 : 0;
-  if (relVar < PARAMS.LIM_REL) return 'Recuperação';
+  if (varPP <= -PARAMS.MAT_PP && relVar <= PARAMS.LIM_REL) return 'Recuperação';
   if (p25 >= PARAMS.PART_ALTA) return 'Manutenção';
   return 'Consolidação';
 }
@@ -222,6 +223,8 @@ function switchTab(tabId) {
 
   if (tabId === 'mercado') {
     setTimeout(() => {
+      renderWorldPieMap(aggregatedItems);
+      resizeWorldMap();
       renderQuadrantChart(aggregatedItems, (item) => {
         selectedItem = item;
         renderDetailPanel(selectedItem);
@@ -233,24 +236,28 @@ function switchTab(tabId) {
   if (tabId === 'concorrentes') {
     renderPartnersTable();
   }
-
-  // Dentro de switchTab(tabId):
-if (tabId === 'mercado') {
-  setTimeout(() => {
-    renderWorldPieMap(aggregatedItems);
-    resizeWorldMap();
-  }, 50);
 }
 
-// Dentro de setValueField(field):
-renderWorldPieMap(aggregatedItems);
+function setValueField(field) {
+  currentValueField = field;
+  document.getElementById('btn-cif').className = field === 'VL_CIF'
+    ? 'px-3 py-1 rounded-md bg-white font-semibold shadow-sm text-slate-900'
+    : 'px-3 py-1 rounded-md font-medium text-slate-500';
+  document.getElementById('btn-fob').className = field === 'VL_FOB'
+    ? 'px-3 py-1 rounded-md bg-white font-semibold shadow-sm text-slate-900'
+    : 'px-3 py-1 rounded-md font-medium text-slate-500';
 
-// No resize da janela:
-window.addEventListener('resize', () => {
-  resizeChart();
-  resizeWorldMap();
-});
-
+  computeMetrics();
+  renderVisaoGeral();
+  renderDetailPanel(selectedItem);
+  if (document.getElementById('tab-mercado') && !document.getElementById('tab-mercado').classList.contains('hidden')) {
+    renderWorldPieMap(aggregatedItems);
+    renderQuadrantChart(aggregatedItems, (item) => {
+      selectedItem = item;
+      renderDetailPanel(selectedItem);
+    });
+  }
+  renderPartnersTable();
 }
 
 function setValueField(field) {
@@ -331,4 +338,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   }
 });
 
-window.addEventListener('resize', resizeChart);
+window.addEventListener('resize', () => {
+  resizeChart();
+  resizeWorldMap();
+});
