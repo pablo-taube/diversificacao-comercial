@@ -1,6 +1,74 @@
 let chartInstance = null;
+let worldGeoJsonLoaded = false;
 
-function renderQuadrantChart(items, onSelectItem) {
+async function ensureWorldMapRegistered() {
+  if (worldGeoJsonLoaded) return;
+  const resp = await fetch('https://cdn.jsdelivr.net/npm/echarts@5.5.0/map/json/world.json');
+  const worldJson = await resp.json();
+  echarts.registerMap('world', worldJson);
+  worldGeoJsonLoaded = true;
+}
+
+// Normaliza nomes do Reporters.xlsx para casar com o world.json do ECharts
+const NAME_MAP = {
+  'USA': 'United States',
+  'United States of America': 'United States',
+  'Russian Federation': 'Russia',
+  'Rep. of Korea': 'South Korea',
+  'Türkiye': 'Turkey',
+  'Viet Nam': 'Vietnam',
+  'Iran (Islamic Rep. of)': 'Iran',
+  'Bolivia (Plurinational State of)': 'Bolivia',
+  'United Rep. of Tanzania': 'Tanzania',
+  'Egypt': 'Egypt',
+  'China, Hong Kong SAR': 'Hong Kong',
+  'Czechia': 'Czech Rep.',
+  'Bosnia Herzegovina': 'Bosnia and Herz.',
+  'Dominican Rep.': 'Dominican Rep.'
+};
+
+function toMapName(reporterName) {
+  return NAME_MAP[reporterName] || reporterName;
+}
+
+// Agrega os pares (Reporter x SH6) para o nível de País (Reporter) no mapa
+function aggregateByReporter(items) {
+  const map = new Map();
+  for (const d of items) {
+    if (!map.has(d.CD_REPORTER)) {
+      map.set(d.CD_REPORTER, {
+        CD_REPORTER: d.CD_REPORTER,
+        nome: getReporterName(d.CD_REPORTER),
+        mundo2020: 0, mundo2025: 0,
+        br2020: 0, br2025: 0,
+        sampleItem: d
+      });
+    }
+    const r = map.get(d.CD_REPORTER);
+    r.mundo2020 += d.mundo2020;
+    r.mundo2025 += d.mundo2025;
+    r.br2020 += d.br2020;
+    r.br2025 += d.br2025;
+  }
+
+  return Array.from(map.values()).map(r => {
+    const part2020 = r.mundo2020 > 0 ? r.br2020 / r.mundo2020 : 0;
+    const part2025 = r.mundo2025 > 0 ? r.br2025 / r.mundo2025 : 0;
+    const varPP = (part2025 - part2020) * 100;
+    const crescMundo = r.mundo2020 > 0 ? (r.mundo2025 - r.mundo2020) / r.mundo2020 : 0;
+    const crescBr = r.br2020 > 0 ? (r.br2025 - r.br2020) / r.br2020 : 0;
+    const strategy = classify(part2020, part2025);
+    return {
+      ...r,
+      CD_CMD: 'Todos SH6',
+      part2020, part2025, varPP, crescMundo, crescBr, strategy
+    };
+  });
+}
+
+async function renderQuadrantChart(items, onSelectItem) {
+  await ensureWorldMapRegistered();
+
   const dom = document.getElementById('quadrant-chart');
   if (!chartInstance) {
     chartInstance = echarts.init(dom);
@@ -11,44 +79,50 @@ function renderQuadrantChart(items, onSelectItem) {
     });
   }
 
-  const seriesData = items.map(d => ({
-    name: `Rep ${d.CD_REPORTER} | SH6 ${d.CD_CMD}`,
-    value: [(d.crescMundo * 100).toFixed(1), (d.crescBr * 100).toFixed(1), d.mundo2025],
+  const countryItems = aggregateByReporter(items);
+
+  const seriesData = countryItems.map(d => ({
+    name: toMapName(d.nome),
+    value: d.mundo2025,
     raw: d,
     itemStyle: {
-      color: STRATEGY_COLORS[d.strategy] || '#64748B',
-      opacity: 0.85,
+      areaColor: STRATEGY_COLORS[d.strategy] || '#94A3B8',
       borderColor: '#FFFFFF',
-      borderWidth: 1.5
+      borderWidth: 0.7
     }
   }));
 
   chartInstance.setOption({
-    grid: { left: 55, right: 25, top: 30, bottom: 50 },
     tooltip: {
       trigger: 'item',
       formatter: p => {
+        if (!p.data || !p.data.raw) {
+          return `<strong>${p.name}</strong><br/><span style="color:#94A3B8">Sem dados no recorte</span>`;
+        }
         const d = p.data.raw;
-        return `<strong>CD_CMD: ${d.CD_CMD}</strong><br/>CD_REPORTER: ${d.CD_REPORTER}<br/>Mercado 2025: ${fmtUSD(d.mundo2025)}<br/>Cresc. Mundo: ${fmtPct(d.crescMundo, true)}<br/>Cresc. Brasil: ${fmtPct(d.crescBr, true)}`;
+        return `
+          <strong>${d.nome} (${d.CD_REPORTER})</strong><br/>
+          Estratégia: <span style="font-weight:700;color:${STRATEGY_COLORS[d.strategy]}">${d.strategy}</span><br/>
+          Mercado 2025: ${fmtUSD(d.mundo2025)}<br/>
+          Part. Brasil 2025: ${fmtPct(d.part2025)}<br/>
+          Var. Part.: ${d.varPP >= 0 ? '+' : ''}${d.varPP.toFixed(1).replace('.', ',')} p.p.
+        `;
       }
     },
-    xAxis: {
-      name: 'Cresc. Demanda Mundial (%)',
-      nameLocation: 'middle',
-      nameGap: 30,
-      splitLine: { lineStyle: { type: 'dashed', color: '#E2E8F0' } },
-      axisLine: { lineStyle: { color: '#94A3B8' } }
-    },
-    yAxis: {
-      name: 'Cresc. Brasil (%)',
-      nameLocation: 'middle',
-      nameGap: 40,
-      splitLine: { lineStyle: { type: 'dashed', color: '#E2E8F0' } },
-      axisLine: { lineStyle: { color: '#94A3B8' } }
-    },
     series: [{
-      type: 'scatter',
-      symbolSize: val => Math.max(22, Math.min(60, Math.sqrt(val[2] / 1e8) * 6)),
+      name: 'Diversificação Comercial',
+      type: 'map',
+      map: 'world',
+      roam: true,
+      emphasis: {
+        label: { show: false },
+        itemStyle: { areaColor: '#1E293B', borderColor: '#FFFFFF', borderWidth: 1 }
+      },
+      itemStyle: {
+        areaColor: '#F1F5F9',
+        borderColor: '#CBD5E1',
+        borderWidth: 0.6
+      },
       data: seriesData
     }]
   });
