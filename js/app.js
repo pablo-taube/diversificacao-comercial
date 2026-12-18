@@ -233,6 +233,24 @@ function switchTab(tabId) {
   if (tabId === 'concorrentes') {
     renderPartnersTable();
   }
+
+  // Dentro de switchTab(tabId):
+if (tabId === 'mercado') {
+  setTimeout(() => {
+    renderWorldPieMap(aggregatedItems);
+    resizeWorldMap();
+  }, 50);
+}
+
+// Dentro de setValueField(field):
+renderWorldPieMap(aggregatedItems);
+
+// No resize da janela:
+window.addEventListener('resize', () => {
+  resizeChart();
+  resizeWorldMap();
+});
+
 }
 
 function setValueField(field) {
