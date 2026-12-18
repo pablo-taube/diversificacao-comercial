@@ -1,8 +1,51 @@
 let chartInstance = null;
 let worldMapPromise = null;
-let selectedSH6 = null;        // SH6 filtrado (null = visão geral por país)
+let selectedSH6 = null;
 let chartClickHandler = null;
 let rankingRows = [];
+
+const ATLAS_NAMES = {}; // id ISO numérico -> nome em inglês (para tooltip)
+
+// Códigos UN Comtrade que diferem do ISO numérico usado pelo world-atlas
+const COMTRADE_TO_ISO = {
+  '842': '840', // EUA
+  '251': '250', // França
+  '381': '380', // Itália
+  '579': '578', // Noruega
+  '757': '756', // Suíça
+  '699': '356', // Índia
+  '490': '158'  // Taiwan
+};
+
+function toAtlasId(code) {
+  const c = String(code).padStart(3, '0');
+  return COMTRADE_TO_ISO[c] || c;
+}
+
+// Evita as "linhas" horizontais de polígonos que cruzam o meridiano 180°
+function unwrapRing(ring) {
+  const out = [];
+  let offset = 0;
+  for (let i = 0; i < ring.length; i++) {
+    const [lon, lat] = ring[i];
+    if (i > 0) {
+      const d = lon - ring[i - 1][0];
+      if (d > 180) offset -= 360;
+      else if (d < -180) offset += 360;
+    }
+    out.push([lon + offset, lat]);
+  }
+  return offset === 0 ? out : ring; // se não fechou, mantém o original
+}
+
+function unwrapGeometry(geom) {
+  if (!geom) return;
+  if (geom.type === 'Polygon') {
+    geom.coordinates = geom.coordinates.map(unwrapRing);
+  } else if (geom.type === 'MultiPolygon') {
+    geom.coordinates = geom.coordinates.map(poly => poly.map(unwrapRing));
+  }
+}
 
 function ensureWorldMapRegistered() {
   if (!worldMapPromise) {
@@ -12,8 +55,17 @@ function ensureWorldMapRegistered() {
         return r.json();
       })
       .then(topology => {
-        const geoJson = topojson.feature(topology, topology.objects.countries);
-        echarts.registerMap('world-atlas', geoJson);
+        const geo = topojson.feature(topology, topology.objects.countries);
+        geo.features = geo.features.filter(f => String(f.id) !== '010'); // remove Antártida
+        geo.features.forEach(f => {
+          const id = f.id != null ? String(f.id).padStart(3, '0') : null;
+          const original = f.properties && f.properties.name;
+          if (id) ATLAS_NAMES[id] = original;
+          // o "name" da região passa a ser o código numérico
+          f.properties = { ...f.properties, name: id || original };
+          unwrapGeometry(f.geometry);
+        });
+        echarts.registerMap('world-atlas', geo);
       })
       .catch(err => {
         worldMapPromise = null;
@@ -21,26 +73,6 @@ function ensureWorldMapRegistered() {
       });
   }
   return worldMapPromise;
-}
-
-const NAME_MAP = {
-  'USA': 'United States of America',
-  'United States of America': 'United States of America',
-  'United States': 'United States of America',
-  'Russian Federation': 'Russia',
-  'Rep. of Korea': 'South Korea',
-  'Türkiye': 'Turkey',
-  'Viet Nam': 'Vietnam',
-  'Iran (Islamic Rep. of)': 'Iran',
-  'Bolivia (Plurinational State of)': 'Bolivia',
-  'United Rep. of Tanzania': 'Tanzania',
-  'Czechia': 'Czechia',
-  'Bosnia Herzegovina': 'Bosnia and Herz.',
-  'Dominican Rep.': 'Dominican Rep.'
-};
-
-function toMapName(reporterName) {
-  return NAME_MAP[reporterName] || reporterName;
 }
 
 // Agrega os pares (Reporter x SH6) para o nível de País (todos os SH6)
@@ -169,7 +201,7 @@ async function renderQuadrantChart(items, onSelectItem) {
   }
 
   const seriesData = countryItems.map(d => ({
-    name: toMapName(d.nome),
+        name: toAtlasId(d.CD_REPORTER),
     value: d.mundo2025,
     raw: d,
     itemStyle: {
@@ -184,7 +216,7 @@ async function renderQuadrantChart(items, onSelectItem) {
       trigger: 'item',
       formatter: p => {
         if (!p.data || !p.data.raw) {
-          return `<strong>${p.name}</strong><br/><span style="color:#94A3B8">${selectedSH6 ? 'Não importou este SH6' : 'Sem dados no recorte'}</span>`;
+                    return `<strong>${ATLAS_NAMES[p.name] || p.name}</strong><br/><span style="color:#94A3B8">${selectedSH6 ? 'Não importou este SH6' : 'Sem dados no recorte'}</span>`;
         }
         const d = p.data.raw;
         return `
