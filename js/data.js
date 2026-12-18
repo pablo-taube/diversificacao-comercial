@@ -1,38 +1,53 @@
-// Dados demonstrativos no exato schema de 36 colunas (principais colunas)
-// CD_CMD é mantido estritamente como STRING com zeros à esquerda
-const rawData = [
-  { NR_YEAR: 2020, CD_FLOW: 'M', CD_REPORTER: '156', CD_PARTNER: '076', CD_CMD: '020230', VL_CIF: 4175413000, VL_FOB: 3980000000 },
-  { NR_YEAR: 2025, CD_FLOW: 'M', CD_REPORTER: '156', CD_PARTNER: '076', CD_CMD: '020230', VL_CIF: 7871161000, VL_FOB: 7500000000 },
-  { NR_YEAR: 2020, CD_FLOW: 'M', CD_REPORTER: '156', CD_PARTNER: '032', CD_CMD: '020230', VL_CIF: 2210000000, VL_FOB: 2100000000 },
-  { NR_YEAR: 2025, CD_FLOW: 'M', CD_REPORTER: '156', CD_PARTNER: '032', CD_CMD: '020230', VL_CIF: 3150000000, VL_FOB: 2990000000 },
-
-  { NR_YEAR: 2020, CD_FLOW: 'M', CD_REPORTER: '842', CD_PARTNER: '124', CD_CMD: '271019', VL_CIF: 4021011000, VL_FOB: 3900000000 },
-  { NR_YEAR: 2025, CD_FLOW: 'M', CD_REPORTER: '842', CD_PARTNER: '124', CD_CMD: '271019', VL_CIF: 7487440000, VL_FOB: 7200000000 },
-  { NR_YEAR: 2020, CD_FLOW: 'M', CD_REPORTER: '842', CD_PARTNER: '076', CD_CMD: '271019', VL_CIF: 580000000,  VL_FOB: 540000000 },
-  { NR_YEAR: 2025, CD_FLOW: 'M', CD_REPORTER: '842', CD_PARTNER: '076', CD_CMD: '271019', VL_CIF: 920000000,  VL_FOB: 880000000 },
-
-  { NR_YEAR: 2020, CD_FLOW: 'M', CD_REPORTER: '276', CD_PARTNER: '076', CD_CMD: '090111', VL_CIF: 1250000000, VL_FOB: 1180000000 },
-  { NR_YEAR: 2025, CD_FLOW: 'M', CD_REPORTER: '276', CD_PARTNER: '076', CD_CMD: '090111', VL_CIF: 1980000000, VL_FOB: 1850000000 },
-  { NR_YEAR: 2020, CD_FLOW: 'M', CD_REPORTER: '276', CD_PARTNER: '170', CD_CMD: '090111', VL_CIF: 420000000,  VL_FOB: 390000000 },
-  { NR_YEAR: 2025, CD_FLOW: 'M', CD_REPORTER: '276', CD_PARTNER: '170', CD_CMD: '090111', VL_CIF: 510000000,  VL_FOB: 480000000 },
-
-  { NR_YEAR: 2020, CD_FLOW: 'M', CD_REPORTER: '356', CD_PARTNER: '076', CD_CMD: '280700', VL_CIF: 93909360,   VL_FOB: 89000000 },
-  { NR_YEAR: 2025, CD_FLOW: 'M', CD_REPORTER: '356', CD_PARTNER: '076', CD_CMD: '280700', VL_CIF: 92777250,   VL_FOB: 87000000 },
-  { NR_YEAR: 2020, CD_FLOW: 'M', CD_REPORTER: '356', CD_PARTNER: '156', CD_CMD: '280700', VL_CIF: 825577740,  VL_FOB: 790000000 },
-  { NR_YEAR: 2025, CD_FLOW: 'M', CD_REPORTER: '356', CD_PARTNER: '156', CD_CMD: '280700', VL_CIF: 2157713750, VL_FOB: 2050000000 },
-];
-
-// Query de referência para exibição na aba "Motor DuckDB"
-const SQL_REFERENCE = `-- Garante que CD_CMD mantenha zeros à esquerda (ex.: "020230")
+// Query de referência (exibida na aba "Motor DuckDB / Dados")
+const SQL_REFERENCE = `-- Lê o arquivo único pré-agregado pelo Python
 SELECT
   LPAD(CAST(CD_CMD AS VARCHAR), 6, '0') AS CD_CMD,
   CAST(CD_REPORTER AS VARCHAR)          AS CD_REPORTER,
   CAST(CD_PARTNER AS VARCHAR)           AS CD_PARTNER,
-  SUM(CASE WHEN NR_YEAR = 2020 THEN VL_CIF ELSE 0 END) AS VL_2020,
-  SUM(CASE WHEN NR_YEAR = 2025 THEN VL_CIF ELSE 0 END) AS VL_2025,
-  (SUM(CASE WHEN NR_YEAR = 2025 THEN VL_CIF ELSE 0 END) -
-   SUM(CASE WHEN NR_YEAR = 2020 THEN VL_CIF ELSE 0 END))
-   / NULLIF(SUM(CASE WHEN NR_YEAR = 2020 THEN VL_CIF ELSE 0 END), 0) AS CRESC_MUNDO
-FROM 'data/fato_comercio_sh6.parquet'
-WHERE CD_FLOW = 'M'
-GROUP BY 1, 2, 3;`;
+  CAST(NR_YEAR AS INTEGER)              AS NR_YEAR,
+  COALESCE(VL_CIF, 0)                   AS VL_CIF,
+  COALESCE(VL_FOB, 0)                   AS VL_FOB
+FROM 'fato_comercio_sh6.parquet';`;
+
+let rawData = [];
+
+// Carrega o arquivo .parquet real via DuckDB-Wasm no navegador
+async function loadParquetData() {
+  const duckdbModule = await import('https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.29.0/+esm');
+
+  const JSDELIVR_BUNDLES = duckdbModule.getJsDelivrBundles();
+  const bundle = await duckdbModule.selectBundle(JSDELIVR_BUNDLES);
+  const worker_url = URL.createObjectURL(
+    new Blob([`importScripts("${bundle.mainWorker}");`], { type: 'text/javascript' })
+  );
+
+  const worker = new Worker(worker_url);
+  const logger = new duckdbModule.ConsoleLogger();
+  const db = new duckdbModule.AsyncDuckDB(logger, worker);
+  await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
+  URL.revokeObjectURL(worker_url);
+
+  // Registra o arquivo Parquet da pasta /data
+  const response = await fetch('./data/fato_comercio_sh6.parquet');
+  if (!response.ok) {
+    throw new Error('Não foi possível encontrar ./data/fato_comercio_sh6.parquet');
+  }
+  const buffer = await response.arrayBuffer();
+  await db.registerFileBuffer('fato_comercio_sh6.parquet', new Uint8Array(buffer));
+
+  const conn = await db.connect();
+  const result = await conn.query(SQL_REFERENCE);
+
+  // Converte o resultado do DuckDB para array de objetos JS
+  rawData = result.toArray().map(row => ({
+    NR_YEAR: Number(row.NR_YEAR),
+    CD_REPORTER: String(row.CD_REPORTER),
+    CD_PARTNER: String(row.CD_PARTNER),
+    CD_CMD: String(row.CD_CMD).padStart(6, '0'),
+    VL_CIF: Number(row.VL_CIF),
+    VL_FOB: Number(row.VL_FOB)
+  }));
+
+  await conn.close();
+  console.log(`DuckDB-Wasm carregou ${rawData.length.toLocaleString('pt-BR')} registros reais!`);
+}
