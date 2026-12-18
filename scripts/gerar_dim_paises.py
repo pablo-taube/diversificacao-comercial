@@ -1,45 +1,60 @@
+"""Gera data/dim_paises.json a partir de data/Reporters.xlsx e data/Partners.xlsx.
+
+Roda de qualquer pasta: os caminhos são resolvidos a partir da raiz do projeto
+(a pasta acima de /scripts). Uso:  py scripts\\gerar_dim_paises.py
+"""
 import json
+from pathlib import Path
+
 import pandas as pd
 
-def limpar_codigo(serie):
-    return (
-        serie.astype(str)
-        .str.strip()
-        .str.replace(r"\.0$", "", regex=True)
-        .str.zfill(3)
-    )
+RAIZ = Path(__file__).resolve().parent.parent
+DATA = RAIZ / "data"
 
-# 1. Lê as planilhas originais
-df_rep = pd.read_excel("data/Reporters.xlsx", sheet_name="Reporters")
-df_par = pd.read_excel("data/Partners.xlsx", sheet_name="Partners")
 
-# 2. Monta dicionário de Reporters
-reporters = {}
-for _, r in df_rep.iterrows():
-    cod = limpar_codigo(pd.Series([r["reporterCode"]])).iloc[0]
-    reporters[cod] = {
-        "nome": str(r["reporterDesc"]).strip(),
-        "nome_ue": str(r["ReporterDesc_UE"]).strip(),
-        "iso2": str(r["reporterCodeIsoAlpha2"]).strip() if pd.notna(r["reporterCodeIsoAlpha2"]) else "",
-        "iso3": str(r["reporterCodeIsoAlpha3"]).strip() if pd.notna(r["reporterCodeIsoAlpha3"]) else "",
-        "is_group": bool(r["isGroup_Reporter"]) if "isGroup_Reporter" in r and pd.notna(r["isGroup_Reporter"]) else False
-    }
+def cod3(valor):
+    """Código com 3 dígitos e zeros à esquerda (ex.: 76 -> '076')."""
+    return str(int(float(valor))).zfill(3)
 
-# 3. Monta dicionário de Partners
-partners = {}
-for _, p in df_par.iterrows():
-    cod = limpar_codigo(pd.Series([p["PartnerCode"]])).iloc[0]
-    partners[cod] = {
-        "nome": str(p["PartnerDesc"]).strip(),
-        "nome_ue": str(p["PartnerDesc_UE"]).strip(),
-        "iso2": str(p["PartnerCodeIsoAlpha2"]).strip() if pd.notna(p["PartnerCodeIsoAlpha2"]) else "",
-        "iso3": str(p["PartnerCodeIsoAlpha3"]).strip() if pd.notna(p["PartnerCodeIsoAlpha3"]) else "",
-        "is_group": bool(p["isGroup_Partner"]) if "isGroup_Partner" in p and pd.notna(p["isGroup_Partner"]) else False
-    }
 
-# 4. Salva na pasta /data
-saida = {"reporters": reporters, "partners": partners}
-with open("data/dim_paises.json", "w", encoding="utf-8") as f:
-    json.dump(saida, f, ensure_ascii=False, indent=2)
+def texto(valor):
+    return "" if pd.isna(valor) else str(valor).strip()
 
-print(f"Gerado data/dim_paises.json: {len(reporters)} reporters e {len(partners)} partners!")
+
+def eh_grupo(valor):
+    """isGroup pode vir como True/False ou como texto (ex.: 'WORLD')."""
+    if pd.isna(valor):
+        return False
+    if isinstance(valor, str):
+        return valor.strip().upper() not in ("", "FALSE", "0", "NAO", "NÃO")
+    return bool(valor)
+
+
+def montar(df, col_cod, col_nome, col_ue, col_iso2, col_iso3, col_grupo):
+    saida = {}
+    for _, r in df.iterrows():
+        if pd.isna(r[col_cod]):
+            continue
+        saida[cod3(r[col_cod])] = {
+            "nome": texto(r[col_nome]),
+            "nome_ue": texto(r[col_ue]) or texto(r[col_nome]),
+            "iso2": texto(r[col_iso2]),
+            "iso3": texto(r[col_iso3]),
+            "is_group": eh_grupo(r[col_grupo]),
+        }
+    return saida
+
+
+df_rep = pd.read_excel(DATA / "Reporters.xlsx", sheet_name="Reporters")
+df_par = pd.read_excel(DATA / "Partners.xlsx", sheet_name="Partners")
+
+reporters = montar(df_rep, "reporterCode", "reporterDesc", "ReporterDesc_UE",
+                   "reporterCodeIsoAlpha2", "reporterCodeIsoAlpha3", "isGroup_Reporter")
+partners = montar(df_par, "PartnerCode", "PartnerDesc", "PartnerDesc_UE",
+                  "PartnerCodeIsoAlpha2", "PartnerCodeIsoAlpha3", "isGroup_Partner")
+
+destino = DATA / "dim_paises.json"
+with open(destino, "w", encoding="utf-8") as f:
+    json.dump({"reporters": reporters, "partners": partners}, f, ensure_ascii=False, indent=2)
+
+print(f"Gerado {destino}: {len(reporters)} reporters e {len(partners)} partners!")

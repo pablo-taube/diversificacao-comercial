@@ -1,0 +1,3968 @@
+{
+  "reporters": {
+    "004": {
+      "nome": "Afghanistan",
+      "nome_ue": "Afghanistan",
+      "iso2": "AF",
+      "iso3": "AFG",
+      "is_group": false
+    },
+    "008": {
+      "nome": "Albania",
+      "nome_ue": "Albania",
+      "iso2": "AL",
+      "iso3": "ALB",
+      "is_group": false
+    },
+    "012": {
+      "nome": "Algeria",
+      "nome_ue": "Algeria",
+      "iso2": "DZ",
+      "iso3": "DZA",
+      "is_group": false
+    },
+    "020": {
+      "nome": "Andorra",
+      "nome_ue": "Andorra",
+      "iso2": "AD",
+      "iso3": "AND",
+      "is_group": false
+    },
+    "024": {
+      "nome": "Angola",
+      "nome_ue": "Angola",
+      "iso2": "AO",
+      "iso3": "AGO",
+      "is_group": false
+    },
+    "660": {
+      "nome": "Anguilla",
+      "nome_ue": "Anguilla",
+      "iso2": "AI",
+      "iso3": "AIA",
+      "is_group": false
+    },
+    "028": {
+      "nome": "Antigua and Barbuda",
+      "nome_ue": "Antigua and Barbuda",
+      "iso2": "AG",
+      "iso3": "ATG",
+      "is_group": false
+    },
+    "886": {
+      "nome": "Arab Rep. of Yemen (...1990)",
+      "nome_ue": "Arab Rep. of Yemen (...1990)",
+      "iso2": "YE",
+      "iso3": "YEM",
+      "is_group": false
+    },
+    "032": {
+      "nome": "Argentina",
+      "nome_ue": "Argentina",
+      "iso2": "AR",
+      "iso3": "ARG",
+      "is_group": false
+    },
+    "051": {
+      "nome": "Armenia",
+      "nome_ue": "Armenia",
+      "iso2": "AM",
+      "iso3": "ARM",
+      "is_group": false
+    },
+    "533": {
+      "nome": "Aruba",
+      "nome_ue": "Aruba",
+      "iso2": "AW",
+      "iso3": "ABW",
+      "is_group": false
+    },
+    "975": {
+      "nome": "ASEAN",
+      "nome_ue": "ASEAN",
+      "iso2": "R4",
+      "iso3": "R4",
+      "is_group": true
+    },
+    "036": {
+      "nome": "Australia",
+      "nome_ue": "Australia",
+      "iso2": "AU",
+      "iso3": "AUS",
+      "is_group": false
+    },
+    "040": {
+      "nome": "Austria",
+      "nome_ue": "União Europeia",
+      "iso2": "AT",
+      "iso3": "AUT",
+      "is_group": false
+    },
+    "031": {
+      "nome": "Azerbaijan",
+      "nome_ue": "Azerbaijan",
+      "iso2": "AZ",
+      "iso3": "AZE",
+      "is_group": false
+    },
+    "044": {
+      "nome": "Bahamas",
+      "nome_ue": "Bahamas",
+      "iso2": "BS",
+      "iso3": "BHS",
+      "is_group": false
+    },
+    "048": {
+      "nome": "Bahrain",
+      "nome_ue": "Bahrain",
+      "iso2": "BH",
+      "iso3": "BHR",
+      "is_group": false
+    },
+    "050": {
+      "nome": "Bangladesh",
+      "nome_ue": "Bangladesh",
+      "iso2": "BD",
+      "iso3": "BGD",
+      "is_group": false
+    },
+    "052": {
+      "nome": "Barbados",
+      "nome_ue": "Barbados",
+      "iso2": "BB",
+      "iso3": "BRB",
+      "is_group": false
+    },
+    "112": {
+      "nome": "Belarus",
+      "nome_ue": "Belarus",
+      "iso2": "BY",
+      "iso3": "BLR",
+      "is_group": false
+    },
+    "056": {
+      "nome": "Belgium",
+      "nome_ue": "União Europeia",
+      "iso2": "BE",
+      "iso3": "BEL",
+      "is_group": false
+    },
+    "058": {
+      "nome": "Belgium-Luxembourg (...1998)",
+      "nome_ue": "Belgium-Luxembourg (...1998)",
+      "iso2": "BE",
+      "iso3": "BEL",
+      "is_group": false
+    },
+    "084": {
+      "nome": "Belize",
+      "nome_ue": "Belize",
+      "iso2": "BZ",
+      "iso3": "BLZ",
+      "is_group": false
+    },
+    "204": {
+      "nome": "Benin",
+      "nome_ue": "Benin",
+      "iso2": "BJ",
+      "iso3": "BEN",
+      "is_group": false
+    },
+    "060": {
+      "nome": "Bermuda",
+      "nome_ue": "Bermuda",
+      "iso2": "BM",
+      "iso3": "BMU",
+      "is_group": false
+    },
+    "064": {
+      "nome": "Bhutan",
+      "nome_ue": "Bhutan",
+      "iso2": "BT",
+      "iso3": "BTN",
+      "is_group": false
+    },
+    "068": {
+      "nome": "Bolivia (Plurinational State of)",
+      "nome_ue": "Bolivia (Plurinational State of)",
+      "iso2": "BO",
+      "iso3": "BOL",
+      "is_group": false
+    },
+    "535": {
+      "nome": "Bonaire",
+      "nome_ue": "Bonaire",
+      "iso2": "BQ",
+      "iso3": "BES",
+      "is_group": false
+    },
+    "070": {
+      "nome": "Bosnia Herzegovina",
+      "nome_ue": "Bosnia Herzegovina",
+      "iso2": "BA",
+      "iso3": "BIH",
+      "is_group": false
+    },
+    "072": {
+      "nome": "Botswana",
+      "nome_ue": "Botswana",
+      "iso2": "BW",
+      "iso3": "BWA",
+      "is_group": false
+    },
+    "092": {
+      "nome": "Br. Virgin Isds",
+      "nome_ue": "Br. Virgin Isds",
+      "iso2": "VG",
+      "iso3": "VGB",
+      "is_group": false
+    },
+    "076": {
+      "nome": "Brazil",
+      "nome_ue": "Brazil",
+      "iso2": "BR",
+      "iso3": "BRA",
+      "is_group": false
+    },
+    "096": {
+      "nome": "Brunei Darussalam",
+      "nome_ue": "Brunei Darussalam",
+      "iso2": "BN",
+      "iso3": "BRN",
+      "is_group": false
+    },
+    "100": {
+      "nome": "Bulgaria",
+      "nome_ue": "União Europeia",
+      "iso2": "BG",
+      "iso3": "BGR",
+      "is_group": false
+    },
+    "854": {
+      "nome": "Burkina Faso",
+      "nome_ue": "Burkina Faso",
+      "iso2": "BF",
+      "iso3": "BFA",
+      "is_group": false
+    },
+    "108": {
+      "nome": "Burundi",
+      "nome_ue": "Burundi",
+      "iso2": "BI",
+      "iso3": "BDI",
+      "is_group": false
+    },
+    "132": {
+      "nome": "Cabo Verde",
+      "nome_ue": "Cabo Verde",
+      "iso2": "CV",
+      "iso3": "CPV",
+      "is_group": false
+    },
+    "116": {
+      "nome": "Cambodia",
+      "nome_ue": "Cambodia",
+      "iso2": "KH",
+      "iso3": "KHM",
+      "is_group": false
+    },
+    "120": {
+      "nome": "Cameroon",
+      "nome_ue": "Cameroon",
+      "iso2": "CM",
+      "iso3": "CMR",
+      "is_group": false
+    },
+    "124": {
+      "nome": "Canada",
+      "nome_ue": "Canada",
+      "iso2": "CA",
+      "iso3": "CAN",
+      "is_group": false
+    },
+    "136": {
+      "nome": "Cayman Isds",
+      "nome_ue": "Cayman Isds",
+      "iso2": "KY",
+      "iso3": "CYM",
+      "is_group": false
+    },
+    "140": {
+      "nome": "Central African Rep.",
+      "nome_ue": "Central African Rep.",
+      "iso2": "CF",
+      "iso3": "CAF",
+      "is_group": false
+    },
+    "148": {
+      "nome": "Chad",
+      "nome_ue": "Chad",
+      "iso2": "TD",
+      "iso3": "TCD",
+      "is_group": false
+    },
+    "152": {
+      "nome": "Chile",
+      "nome_ue": "Chile",
+      "iso2": "CL",
+      "iso3": "CHL",
+      "is_group": false
+    },
+    "156": {
+      "nome": "China",
+      "nome_ue": "China",
+      "iso2": "CN",
+      "iso3": "CHN",
+      "is_group": false
+    },
+    "344": {
+      "nome": "China, Hong Kong SAR",
+      "nome_ue": "China, Hong Kong SAR",
+      "iso2": "HK",
+      "iso3": "HKG",
+      "is_group": false
+    },
+    "446": {
+      "nome": "China, Macao SAR",
+      "nome_ue": "China, Macao SAR",
+      "iso2": "MO",
+      "iso3": "MAC",
+      "is_group": false
+    },
+    "170": {
+      "nome": "Colombia",
+      "nome_ue": "Colombia",
+      "iso2": "CO",
+      "iso3": "COL",
+      "is_group": false
+    },
+    "174": {
+      "nome": "Comoros",
+      "nome_ue": "Comoros",
+      "iso2": "KM",
+      "iso3": "COM",
+      "is_group": false
+    },
+    "178": {
+      "nome": "Congo",
+      "nome_ue": "Congo",
+      "iso2": "CG",
+      "iso3": "COG",
+      "is_group": false
+    },
+    "184": {
+      "nome": "Cook Isds",
+      "nome_ue": "Cook Isds",
+      "iso2": "CK",
+      "iso3": "COK",
+      "is_group": false
+    },
+    "188": {
+      "nome": "Costa Rica",
+      "nome_ue": "Costa Rica",
+      "iso2": "CR",
+      "iso3": "CRI",
+      "is_group": false
+    },
+    "384": {
+      "nome": "Côte d'Ivoire",
+      "nome_ue": "Côte d'Ivoire",
+      "iso2": "CI",
+      "iso3": "CIV",
+      "is_group": false
+    },
+    "191": {
+      "nome": "Croatia",
+      "nome_ue": "União Europeia",
+      "iso2": "HR",
+      "iso3": "HRV",
+      "is_group": false
+    },
+    "192": {
+      "nome": "Cuba",
+      "nome_ue": "Cuba",
+      "iso2": "CU",
+      "iso3": "CUB",
+      "is_group": false
+    },
+    "531": {
+      "nome": "Curaçao",
+      "nome_ue": "Curaçao",
+      "iso2": "CW",
+      "iso3": "CUW",
+      "is_group": false
+    },
+    "196": {
+      "nome": "Cyprus",
+      "nome_ue": "União Europeia",
+      "iso2": "CY",
+      "iso3": "CYP",
+      "is_group": false
+    },
+    "203": {
+      "nome": "Czechia",
+      "nome_ue": "União Europeia",
+      "iso2": "CZ",
+      "iso3": "CZE",
+      "is_group": false
+    },
+    "200": {
+      "nome": "Czechoslovakia (...1992)",
+      "nome_ue": "Czechoslovakia (...1992)",
+      "iso2": "CS",
+      "iso3": "CSK",
+      "is_group": false
+    },
+    "408": {
+      "nome": "Dem. People's Rep. of Korea",
+      "nome_ue": "Dem. People's Rep. of Korea",
+      "iso2": "KP",
+      "iso3": "PRK",
+      "is_group": false
+    },
+    "278": {
+      "nome": "Dem. Rep. of Germany (...1990)",
+      "nome_ue": "Dem. Rep. of Germany (...1990)",
+      "iso2": "DD",
+      "iso3": "DDR",
+      "is_group": false
+    },
+    "180": {
+      "nome": "Dem. Rep. of the Congo",
+      "nome_ue": "Dem. Rep. of the Congo",
+      "iso2": "CD",
+      "iso3": "COD",
+      "is_group": false
+    },
+    "866": {
+      "nome": "Dem. Rep. of Vietnam (...1974)",
+      "nome_ue": "Dem. Rep. of Vietnam (...1974)",
+      "iso2": "VD",
+      "iso3": "VDR",
+      "is_group": false
+    },
+    "720": {
+      "nome": "Dem. Yemen (...1990)",
+      "nome_ue": "Dem. Yemen (...1990)",
+      "iso2": "YD",
+      "iso3": "YMD",
+      "is_group": false
+    },
+    "208": {
+      "nome": "Denmark",
+      "nome_ue": "União Europeia",
+      "iso2": "DK",
+      "iso3": "DNK",
+      "is_group": false
+    },
+    "262": {
+      "nome": "Djibouti",
+      "nome_ue": "Djibouti",
+      "iso2": "DJ",
+      "iso3": "DJI",
+      "is_group": false
+    },
+    "212": {
+      "nome": "Dominica",
+      "nome_ue": "Dominica",
+      "iso2": "DM",
+      "iso3": "DMA",
+      "is_group": false
+    },
+    "214": {
+      "nome": "Dominican Rep.",
+      "nome_ue": "Dominican Rep.",
+      "iso2": "DO",
+      "iso3": "DOM",
+      "is_group": false
+    },
+    "588": {
+      "nome": "East and West Pakistan (...1971)",
+      "nome_ue": "East and West Pakistan (...1971)",
+      "iso2": "PK",
+      "iso3": "PAK",
+      "is_group": false
+    },
+    "218": {
+      "nome": "Ecuador",
+      "nome_ue": "Ecuador",
+      "iso2": "EC",
+      "iso3": "ECU",
+      "is_group": false
+    },
+    "818": {
+      "nome": "Egypt",
+      "nome_ue": "Egypt",
+      "iso2": "EG",
+      "iso3": "EGY",
+      "is_group": false
+    },
+    "222": {
+      "nome": "El Salvador",
+      "nome_ue": "El Salvador",
+      "iso2": "SV",
+      "iso3": "SLV",
+      "is_group": false
+    },
+    "226": {
+      "nome": "Equatorial Guinea",
+      "nome_ue": "Equatorial Guinea",
+      "iso2": "GQ",
+      "iso3": "GNQ",
+      "is_group": false
+    },
+    "232": {
+      "nome": "Eritrea",
+      "nome_ue": "Eritrea",
+      "iso2": "ER",
+      "iso3": "ERI",
+      "is_group": false
+    },
+    "233": {
+      "nome": "Estonia",
+      "nome_ue": "União Europeia",
+      "iso2": "EE",
+      "iso3": "EST",
+      "is_group": false
+    },
+    "748": {
+      "nome": "Eswatini",
+      "nome_ue": "Eswatini",
+      "iso2": "SZ",
+      "iso3": "SWZ",
+      "is_group": false
+    },
+    "231": {
+      "nome": "Ethiopia",
+      "nome_ue": "Ethiopia",
+      "iso2": "ET",
+      "iso3": "ETH",
+      "is_group": false
+    },
+    "230": {
+      "nome": "Ethiopia (...1992)",
+      "nome_ue": "Ethiopia (...1992)",
+      "iso2": "ET",
+      "iso3": "ETH",
+      "is_group": false
+    },
+    "097": {
+      "nome": "European Union",
+      "nome_ue": "European Union",
+      "iso2": "EU",
+      "iso3": "EUR",
+      "is_group": true
+    },
+    "234": {
+      "nome": "Faroe Isds",
+      "nome_ue": "Faroe Isds",
+      "iso2": "FO",
+      "iso3": "FRO",
+      "is_group": false
+    },
+    "238": {
+      "nome": "Falkland Isds (Malvinas)",
+      "nome_ue": "Falkland Isds (Malvinas)",
+      "iso2": "FK",
+      "iso3": "FLK",
+      "is_group": false
+    },
+    "280": {
+      "nome": "Fed. Rep. of Germany (...1990)",
+      "nome_ue": "Fed. Rep. of Germany (...1990)",
+      "iso2": "DE",
+      "iso3": "DEU",
+      "is_group": false
+    },
+    "242": {
+      "nome": "Fiji",
+      "nome_ue": "Fiji",
+      "iso2": "FJ",
+      "iso3": "FJI",
+      "is_group": false
+    },
+    "246": {
+      "nome": "Finland",
+      "nome_ue": "União Europeia",
+      "iso2": "FI",
+      "iso3": "FIN",
+      "is_group": false
+    },
+    "251": {
+      "nome": "France",
+      "nome_ue": "União Europeia",
+      "iso2": "FR",
+      "iso3": "FRA",
+      "is_group": false
+    },
+    "254": {
+      "nome": "French Guiana (Overseas France)",
+      "nome_ue": "French Guiana (Overseas France)",
+      "iso2": "GF",
+      "iso3": "GUF",
+      "is_group": false
+    },
+    "258": {
+      "nome": "French Polynesia",
+      "nome_ue": "French Polynesia",
+      "iso2": "PF",
+      "iso3": "PYF",
+      "is_group": false
+    },
+    "583": {
+      "nome": "FS Micronesia",
+      "nome_ue": "FS Micronesia",
+      "iso2": "FM",
+      "iso3": "FSM",
+      "is_group": false
+    },
+    "266": {
+      "nome": "Gabon",
+      "nome_ue": "Gabon",
+      "iso2": "GA",
+      "iso3": "GAB",
+      "is_group": false
+    },
+    "270": {
+      "nome": "Gambia",
+      "nome_ue": "Gambia",
+      "iso2": "GM",
+      "iso3": "GMB",
+      "is_group": false
+    },
+    "268": {
+      "nome": "Georgia",
+      "nome_ue": "Georgia",
+      "iso2": "GE",
+      "iso3": "GEO",
+      "is_group": false
+    },
+    "276": {
+      "nome": "Germany",
+      "nome_ue": "União Europeia",
+      "iso2": "DE",
+      "iso3": "DEU",
+      "is_group": false
+    },
+    "288": {
+      "nome": "Ghana",
+      "nome_ue": "Ghana",
+      "iso2": "GH",
+      "iso3": "GHA",
+      "is_group": false
+    },
+    "292": {
+      "nome": "Gibraltar",
+      "nome_ue": "Gibraltar",
+      "iso2": "GI",
+      "iso3": "GIB",
+      "is_group": false
+    },
+    "300": {
+      "nome": "Greece",
+      "nome_ue": "União Europeia",
+      "iso2": "GR",
+      "iso3": "GRC",
+      "is_group": false
+    },
+    "304": {
+      "nome": "Greenland",
+      "nome_ue": "Greenland",
+      "iso2": "GL",
+      "iso3": "GRL",
+      "is_group": false
+    },
+    "308": {
+      "nome": "Grenada",
+      "nome_ue": "Grenada",
+      "iso2": "GD",
+      "iso3": "GRD",
+      "is_group": false
+    },
+    "312": {
+      "nome": "Guadeloupe (Overseas France)",
+      "nome_ue": "Guadeloupe (Overseas France)",
+      "iso2": "GP",
+      "iso3": "GLP",
+      "is_group": false
+    },
+    "320": {
+      "nome": "Guatemala",
+      "nome_ue": "Guatemala",
+      "iso2": "GT",
+      "iso3": "GTM",
+      "is_group": false
+    },
+    "324": {
+      "nome": "Guinea",
+      "nome_ue": "Guinea",
+      "iso2": "GN",
+      "iso3": "GIN",
+      "is_group": false
+    },
+    "624": {
+      "nome": "Guinea-Bissau",
+      "nome_ue": "Guinea-Bissau",
+      "iso2": "GW",
+      "iso3": "GNB",
+      "is_group": false
+    },
+    "328": {
+      "nome": "Guyana",
+      "nome_ue": "Guyana",
+      "iso2": "GY",
+      "iso3": "GUY",
+      "is_group": false
+    },
+    "332": {
+      "nome": "Haiti",
+      "nome_ue": "Haiti",
+      "iso2": "HT",
+      "iso3": "HTI",
+      "is_group": false
+    },
+    "336": {
+      "nome": "Holy See (Vatican City State)",
+      "nome_ue": "Holy See (Vatican City State)",
+      "iso2": "VA",
+      "iso3": "VAT",
+      "is_group": false
+    },
+    "340": {
+      "nome": "Honduras",
+      "nome_ue": "Honduras",
+      "iso2": "HN",
+      "iso3": "HND",
+      "is_group": false
+    },
+    "348": {
+      "nome": "Hungary",
+      "nome_ue": "União Europeia",
+      "iso2": "HU",
+      "iso3": "HUN",
+      "is_group": false
+    },
+    "352": {
+      "nome": "Iceland",
+      "nome_ue": "Iceland",
+      "iso2": "IS",
+      "iso3": "ISL",
+      "is_group": false
+    },
+    "699": {
+      "nome": "India",
+      "nome_ue": "India",
+      "iso2": "IN",
+      "iso3": "IND",
+      "is_group": false
+    },
+    "356": {
+      "nome": "India (...1974)",
+      "nome_ue": "India (...1974)",
+      "iso2": "IN",
+      "iso3": "IND",
+      "is_group": false
+    },
+    "360": {
+      "nome": "Indonesia",
+      "nome_ue": "Indonesia",
+      "iso2": "ID",
+      "iso3": "IDN",
+      "is_group": false
+    },
+    "364": {
+      "nome": "Iran",
+      "nome_ue": "Iran",
+      "iso2": "IR",
+      "iso3": "IRN",
+      "is_group": false
+    },
+    "368": {
+      "nome": "Iraq",
+      "nome_ue": "Iraq",
+      "iso2": "IQ",
+      "iso3": "IRQ",
+      "is_group": false
+    },
+    "372": {
+      "nome": "Ireland",
+      "nome_ue": "União Europeia",
+      "iso2": "IE",
+      "iso3": "IRL",
+      "is_group": false
+    },
+    "376": {
+      "nome": "Israel",
+      "nome_ue": "Israel",
+      "iso2": "IL",
+      "iso3": "ISR",
+      "is_group": false
+    },
+    "380": {
+      "nome": "Italy",
+      "nome_ue": "União Europeia",
+      "iso2": "IT",
+      "iso3": "ITA",
+      "is_group": false
+    },
+    "388": {
+      "nome": "Jamaica",
+      "nome_ue": "Jamaica",
+      "iso2": "JM",
+      "iso3": "JAM",
+      "is_group": false
+    },
+    "392": {
+      "nome": "Japan",
+      "nome_ue": "Japan",
+      "iso2": "JP",
+      "iso3": "JPN",
+      "is_group": false
+    },
+    "400": {
+      "nome": "Jordan",
+      "nome_ue": "Jordan",
+      "iso2": "JO",
+      "iso3": "JOR",
+      "is_group": false
+    },
+    "398": {
+      "nome": "Kazakhstan",
+      "nome_ue": "Kazakhstan",
+      "iso2": "KZ",
+      "iso3": "KAZ",
+      "is_group": false
+    },
+    "404": {
+      "nome": "Kenya",
+      "nome_ue": "Kenya",
+      "iso2": "KE",
+      "iso3": "KEN",
+      "is_group": false
+    },
+    "296": {
+      "nome": "Kiribati",
+      "nome_ue": "Kiribati",
+      "iso2": "KI",
+      "iso3": "KIR",
+      "is_group": false
+    },
+    "414": {
+      "nome": "Kuwait",
+      "nome_ue": "Kuwait",
+      "iso2": "KW",
+      "iso3": "KWT",
+      "is_group": false
+    },
+    "417": {
+      "nome": "Kyrgyzstan",
+      "nome_ue": "Kyrgyzstan",
+      "iso2": "KG",
+      "iso3": "KGZ",
+      "is_group": false
+    },
+    "418": {
+      "nome": "Lao People's Dem. Rep.",
+      "nome_ue": "Lao People's Dem. Rep.",
+      "iso2": "LA",
+      "iso3": "LAO",
+      "is_group": false
+    },
+    "428": {
+      "nome": "Latvia",
+      "nome_ue": "União Europeia",
+      "iso2": "LV",
+      "iso3": "LVA",
+      "is_group": false
+    },
+    "422": {
+      "nome": "Lebanon",
+      "nome_ue": "Lebanon",
+      "iso2": "LB",
+      "iso3": "LBN",
+      "is_group": false
+    },
+    "426": {
+      "nome": "Lesotho",
+      "nome_ue": "Lesotho",
+      "iso2": "LS",
+      "iso3": "LSO",
+      "is_group": false
+    },
+    "430": {
+      "nome": "Liberia",
+      "nome_ue": "Liberia",
+      "iso2": "LR",
+      "iso3": "LBR",
+      "is_group": false
+    },
+    "434": {
+      "nome": "Libya",
+      "nome_ue": "Libya",
+      "iso2": "LY",
+      "iso3": "LBY",
+      "is_group": false
+    },
+    "440": {
+      "nome": "Lithuania",
+      "nome_ue": "União Europeia",
+      "iso2": "LT",
+      "iso3": "LTU",
+      "is_group": false
+    },
+    "442": {
+      "nome": "Luxembourg",
+      "nome_ue": "União Europeia",
+      "iso2": "LU",
+      "iso3": "LUX",
+      "is_group": false
+    },
+    "450": {
+      "nome": "Madagascar",
+      "nome_ue": "Madagascar",
+      "iso2": "MG",
+      "iso3": "MDG",
+      "is_group": false
+    },
+    "454": {
+      "nome": "Malawi",
+      "nome_ue": "Malawi",
+      "iso2": "MW",
+      "iso3": "MWI",
+      "is_group": false
+    },
+    "458": {
+      "nome": "Malaysia",
+      "nome_ue": "Malaysia",
+      "iso2": "MY",
+      "iso3": "MYS",
+      "is_group": false
+    },
+    "462": {
+      "nome": "Maldives",
+      "nome_ue": "Maldives",
+      "iso2": "MV",
+      "iso3": "MDV",
+      "is_group": false
+    },
+    "466": {
+      "nome": "Mali",
+      "nome_ue": "Mali",
+      "iso2": "ML",
+      "iso3": "MLI",
+      "is_group": false
+    },
+    "470": {
+      "nome": "Malta",
+      "nome_ue": "União Europeia",
+      "iso2": "MT",
+      "iso3": "MLT",
+      "is_group": false
+    },
+    "584": {
+      "nome": "Marshall Isds",
+      "nome_ue": "Marshall Isds",
+      "iso2": "MH",
+      "iso3": "MHL",
+      "is_group": false
+    },
+    "474": {
+      "nome": "Martinique (Overseas France)",
+      "nome_ue": "Martinique (Overseas France)",
+      "iso2": "MQ",
+      "iso3": "MTQ",
+      "is_group": false
+    },
+    "478": {
+      "nome": "Mauritania",
+      "nome_ue": "Mauritania",
+      "iso2": "MR",
+      "iso3": "MRT",
+      "is_group": false
+    },
+    "480": {
+      "nome": "Mauritius",
+      "nome_ue": "Mauritius",
+      "iso2": "MU",
+      "iso3": "MUS",
+      "is_group": false
+    },
+    "175": {
+      "nome": "Mayotte (Overseas France)",
+      "nome_ue": "Mayotte (Overseas France)",
+      "iso2": "YT",
+      "iso3": "MYT",
+      "is_group": false
+    },
+    "484": {
+      "nome": "Mexico",
+      "nome_ue": "Mexico",
+      "iso2": "MX",
+      "iso3": "MEX",
+      "is_group": false
+    },
+    "496": {
+      "nome": "Mongolia",
+      "nome_ue": "Mongolia",
+      "iso2": "MN",
+      "iso3": "MNG",
+      "is_group": false
+    },
+    "499": {
+      "nome": "Montenegro",
+      "nome_ue": "Montenegro",
+      "iso2": "ME",
+      "iso3": "MNE",
+      "is_group": false
+    },
+    "500": {
+      "nome": "Montserrat",
+      "nome_ue": "Montserrat",
+      "iso2": "MS",
+      "iso3": "MSR",
+      "is_group": false
+    },
+    "504": {
+      "nome": "Morocco",
+      "nome_ue": "Morocco",
+      "iso2": "MA",
+      "iso3": "MAR",
+      "is_group": false
+    },
+    "508": {
+      "nome": "Mozambique",
+      "nome_ue": "Mozambique",
+      "iso2": "MZ",
+      "iso3": "MOZ",
+      "is_group": false
+    },
+    "104": {
+      "nome": "Myanmar",
+      "nome_ue": "Myanmar",
+      "iso2": "MM",
+      "iso3": "MMR",
+      "is_group": false
+    },
+    "580": {
+      "nome": "N. Mariana Isds",
+      "nome_ue": "N. Mariana Isds",
+      "iso2": "MP",
+      "iso3": "MNP",
+      "is_group": false
+    },
+    "516": {
+      "nome": "Namibia",
+      "nome_ue": "Namibia",
+      "iso2": "",
+      "iso3": "NAM",
+      "is_group": false
+    },
+    "520": {
+      "nome": "Naoero",
+      "nome_ue": "Naoero",
+      "iso2": "NR",
+      "iso3": "NRU",
+      "is_group": false
+    },
+    "524": {
+      "nome": "Nepal",
+      "nome_ue": "Nepal",
+      "iso2": "NP",
+      "iso3": "NPL",
+      "is_group": false
+    },
+    "528": {
+      "nome": "Netherlands",
+      "nome_ue": "União Europeia",
+      "iso2": "NL",
+      "iso3": "NLD",
+      "is_group": false
+    },
+    "530": {
+      "nome": "Netherlands Antilles (...2010)",
+      "nome_ue": "Netherlands Antilles (...2010)",
+      "iso2": "AN",
+      "iso3": "ANT",
+      "is_group": false
+    },
+    "532": {
+      "nome": "Netherlands Antilles and Aruba (...1985)",
+      "nome_ue": "Netherlands Antilles and Aruba (...1985)",
+      "iso2": "AN",
+      "iso3": "ANT",
+      "is_group": false
+    },
+    "540": {
+      "nome": "New Caledonia",
+      "nome_ue": "New Caledonia",
+      "iso2": "NC",
+      "iso3": "NCL",
+      "is_group": false
+    },
+    "554": {
+      "nome": "New Zealand",
+      "nome_ue": "New Zealand",
+      "iso2": "NZ",
+      "iso3": "NZL",
+      "is_group": false
+    },
+    "558": {
+      "nome": "Nicaragua",
+      "nome_ue": "Nicaragua",
+      "iso2": "NI",
+      "iso3": "NIC",
+      "is_group": false
+    },
+    "562": {
+      "nome": "Niger",
+      "nome_ue": "Niger",
+      "iso2": "NE",
+      "iso3": "NER",
+      "is_group": false
+    },
+    "566": {
+      "nome": "Nigeria",
+      "nome_ue": "Nigeria",
+      "iso2": "NG",
+      "iso3": "NGA",
+      "is_group": false
+    },
+    "570": {
+      "nome": "Niue",
+      "nome_ue": "Niue",
+      "iso2": "NU",
+      "iso3": "NIU",
+      "is_group": false
+    },
+    "807": {
+      "nome": "North Macedonia",
+      "nome_ue": "North Macedonia",
+      "iso2": "MK",
+      "iso3": "MKD",
+      "is_group": false
+    },
+    "579": {
+      "nome": "Norway",
+      "nome_ue": "Norway",
+      "iso2": "NO",
+      "iso3": "NOR",
+      "is_group": false
+    },
+    "512": {
+      "nome": "Oman",
+      "nome_ue": "Oman",
+      "iso2": "OM",
+      "iso3": "OMN",
+      "is_group": false
+    },
+    "490": {
+      "nome": "Other Asia, nes",
+      "nome_ue": "Other Asia, nes",
+      "iso2": "",
+      "iso3": "S19",
+      "is_group": false
+    },
+    "582": {
+      "nome": "Pacific Isds (...1991)",
+      "nome_ue": "Pacific Isds (...1991)",
+      "iso2": "PC",
+      "iso3": "PCI",
+      "is_group": false
+    },
+    "586": {
+      "nome": "Pakistan",
+      "nome_ue": "Pakistan",
+      "iso2": "PK",
+      "iso3": "PAK",
+      "is_group": false
+    },
+    "585": {
+      "nome": "Palau",
+      "nome_ue": "Palau",
+      "iso2": "PW",
+      "iso3": "PLW",
+      "is_group": false
+    },
+    "591": {
+      "nome": "Panama",
+      "nome_ue": "Panama",
+      "iso2": "PA",
+      "iso3": "PAN",
+      "is_group": false
+    },
+    "590": {
+      "nome": "Panama, excl.Canal Zone (...1977)",
+      "nome_ue": "Panama, excl.Canal Zone (...1977)",
+      "iso2": "PA",
+      "iso3": "PAN",
+      "is_group": false
+    },
+    "592": {
+      "nome": "Panama-Canal-Zone (...1977)",
+      "nome_ue": "Panama-Canal-Zone (...1977)",
+      "iso2": "PZ",
+      "iso3": "PCZ",
+      "is_group": false
+    },
+    "598": {
+      "nome": "Papua New Guinea",
+      "nome_ue": "Papua New Guinea",
+      "iso2": "PG",
+      "iso3": "PNG",
+      "is_group": false
+    },
+    "600": {
+      "nome": "Paraguay",
+      "nome_ue": "Paraguay",
+      "iso2": "PY",
+      "iso3": "PRY",
+      "is_group": false
+    },
+    "459": {
+      "nome": "Peninsula Malaysia (...1963)",
+      "nome_ue": "Peninsula Malaysia (...1963)",
+      "iso2": "",
+      "iso3": "_PM",
+      "is_group": false
+    },
+    "604": {
+      "nome": "Peru",
+      "nome_ue": "Peru",
+      "iso2": "PE",
+      "iso3": "PER",
+      "is_group": false
+    },
+    "608": {
+      "nome": "Philippines",
+      "nome_ue": "Philippines",
+      "iso2": "PH",
+      "iso3": "PHL",
+      "is_group": false
+    },
+    "616": {
+      "nome": "Poland",
+      "nome_ue": "União Europeia",
+      "iso2": "PL",
+      "iso3": "POL",
+      "is_group": false
+    },
+    "620": {
+      "nome": "Portugal",
+      "nome_ue": "União Europeia",
+      "iso2": "PT",
+      "iso3": "PRT",
+      "is_group": false
+    },
+    "634": {
+      "nome": "Qatar",
+      "nome_ue": "Qatar",
+      "iso2": "QA",
+      "iso3": "QAT",
+      "is_group": false
+    },
+    "410": {
+      "nome": "Rep. of Korea",
+      "nome_ue": "Rep. of Korea",
+      "iso2": "KR",
+      "iso3": "KOR",
+      "is_group": false
+    },
+    "498": {
+      "nome": "Rep. of Moldova",
+      "nome_ue": "Rep. of Moldova",
+      "iso2": "MD",
+      "iso3": "MDA",
+      "is_group": false
+    },
+    "868": {
+      "nome": "Rep. of Vietnam (...1974)",
+      "nome_ue": "Rep. of Vietnam (...1974)",
+      "iso2": "VN",
+      "iso3": "VNM",
+      "is_group": false
+    },
+    "638": {
+      "nome": "Réunion (Overseas France)",
+      "nome_ue": "Réunion (Overseas France)",
+      "iso2": "RE",
+      "iso3": "REU",
+      "is_group": false
+    },
+    "717": {
+      "nome": "Rhodesia Nyas (...1964)",
+      "nome_ue": "Rhodesia Nyas (...1964)",
+      "iso2": "",
+      "iso3": "_RN",
+      "is_group": false
+    },
+    "642": {
+      "nome": "Romania",
+      "nome_ue": "União Europeia",
+      "iso2": "RO",
+      "iso3": "ROU",
+      "is_group": false
+    },
+    "643": {
+      "nome": "Russian Federation",
+      "nome_ue": "Russian Federation",
+      "iso2": "RU",
+      "iso3": "RUS",
+      "is_group": false
+    },
+    "646": {
+      "nome": "Rwanda",
+      "nome_ue": "Rwanda",
+      "iso2": "RW",
+      "iso3": "RWA",
+      "is_group": false
+    },
+    "461": {
+      "nome": "Sabah (...1963)",
+      "nome_ue": "Sabah (...1963)",
+      "iso2": "",
+      "iso3": "_SH",
+      "is_group": false
+    },
+    "652": {
+      "nome": "Saint Barthélemy",
+      "nome_ue": "Saint Barthélemy",
+      "iso2": "BL",
+      "iso3": "BLM",
+      "is_group": false
+    },
+    "654": {
+      "nome": "Saint Helena",
+      "nome_ue": "Saint Helena",
+      "iso2": "SH",
+      "iso3": "SHN",
+      "is_group": false
+    },
+    "659": {
+      "nome": "Saint Kitts and Nevis",
+      "nome_ue": "Saint Kitts and Nevis",
+      "iso2": "KN",
+      "iso3": "KNA",
+      "is_group": false
+    },
+    "658": {
+      "nome": "Saint Kitts, Nevis and Anguilla (...1980)",
+      "nome_ue": "Saint Kitts, Nevis and Anguilla (...1980)",
+      "iso2": "KN",
+      "iso3": "KNA",
+      "is_group": false
+    },
+    "662": {
+      "nome": "Saint Lucia",
+      "nome_ue": "Saint Lucia",
+      "iso2": "LC",
+      "iso3": "LCA",
+      "is_group": false
+    },
+    "534": {
+      "nome": "Saint Maarten",
+      "nome_ue": "Saint Maarten",
+      "iso2": "SX",
+      "iso3": "SXM",
+      "is_group": false
+    },
+    "666": {
+      "nome": "Saint Pierre and Miquelon",
+      "nome_ue": "Saint Pierre and Miquelon",
+      "iso2": "PM",
+      "iso3": "SPM",
+      "is_group": false
+    },
+    "670": {
+      "nome": "Saint Vincent and the Grenadines",
+      "nome_ue": "Saint Vincent and the Grenadines",
+      "iso2": "VC",
+      "iso3": "VCT",
+      "is_group": false
+    },
+    "882": {
+      "nome": "Samoa",
+      "nome_ue": "Samoa",
+      "iso2": "WS",
+      "iso3": "WSM",
+      "is_group": false
+    },
+    "674": {
+      "nome": "San Marino",
+      "nome_ue": "San Marino",
+      "iso2": "SM",
+      "iso3": "SMR",
+      "is_group": false
+    },
+    "678": {
+      "nome": "Sao Tome and Principe",
+      "nome_ue": "Sao Tome and Principe",
+      "iso2": "ST",
+      "iso3": "STP",
+      "is_group": false
+    },
+    "682": {
+      "nome": "Saudi Arabia",
+      "nome_ue": "Saudi Arabia",
+      "iso2": "SA",
+      "iso3": "SAU",
+      "is_group": false
+    },
+    "686": {
+      "nome": "Senegal",
+      "nome_ue": "Senegal",
+      "iso2": "SN",
+      "iso3": "SEN",
+      "is_group": false
+    },
+    "688": {
+      "nome": "Serbia",
+      "nome_ue": "Serbia",
+      "iso2": "RS",
+      "iso3": "SRB",
+      "is_group": false
+    },
+    "891": {
+      "nome": "Serbia and Montenegro (...2005)",
+      "nome_ue": "Serbia and Montenegro (...2005)",
+      "iso2": "CS",
+      "iso3": "SCG",
+      "is_group": false
+    },
+    "690": {
+      "nome": "Seychelles",
+      "nome_ue": "Seychelles",
+      "iso2": "SC",
+      "iso3": "SYC",
+      "is_group": false
+    },
+    "694": {
+      "nome": "Sierra Leone",
+      "nome_ue": "Sierra Leone",
+      "iso2": "SL",
+      "iso3": "SLE",
+      "is_group": false
+    },
+    "702": {
+      "nome": "Singapore",
+      "nome_ue": "Singapore",
+      "iso2": "SG",
+      "iso3": "SGP",
+      "is_group": false
+    },
+    "703": {
+      "nome": "Slovakia",
+      "nome_ue": "União Europeia",
+      "iso2": "SK",
+      "iso3": "SVK",
+      "is_group": false
+    },
+    "705": {
+      "nome": "Slovenia",
+      "nome_ue": "União Europeia",
+      "iso2": "SI",
+      "iso3": "SVN",
+      "is_group": false
+    },
+    "090": {
+      "nome": "Solomon Isds",
+      "nome_ue": "Solomon Isds",
+      "iso2": "SB",
+      "iso3": "SLB",
+      "is_group": false
+    },
+    "706": {
+      "nome": "Somalia",
+      "nome_ue": "Somalia",
+      "iso2": "SO",
+      "iso3": "SOM",
+      "is_group": false
+    },
+    "710": {
+      "nome": "South Africa",
+      "nome_ue": "South Africa",
+      "iso2": "ZA",
+      "iso3": "ZAF",
+      "is_group": false
+    },
+    "728": {
+      "nome": "South Sudan",
+      "nome_ue": "South Sudan",
+      "iso2": "SS",
+      "iso3": "SSD",
+      "is_group": false
+    },
+    "711": {
+      "nome": "Southern African Customs Union (...1999)",
+      "nome_ue": "Southern African Customs Union (...1999)",
+      "iso2": "",
+      "iso3": "ZA1",
+      "is_group": false
+    },
+    "724": {
+      "nome": "Spain",
+      "nome_ue": "União Europeia",
+      "iso2": "ES",
+      "iso3": "ESP",
+      "is_group": false
+    },
+    "144": {
+      "nome": "Sri Lanka",
+      "nome_ue": "Sri Lanka",
+      "iso2": "LK",
+      "iso3": "LKA",
+      "is_group": false
+    },
+    "275": {
+      "nome": "State of Palestine",
+      "nome_ue": "State of Palestine",
+      "iso2": "PS",
+      "iso3": "PSE",
+      "is_group": false
+    },
+    "729": {
+      "nome": "Sudan",
+      "nome_ue": "Sudan",
+      "iso2": "SD",
+      "iso3": "SDN",
+      "is_group": false
+    },
+    "736": {
+      "nome": "Sudan (...2011)",
+      "nome_ue": "Sudan (...2011)",
+      "iso2": "SD",
+      "iso3": "SDN",
+      "is_group": false
+    },
+    "740": {
+      "nome": "Suriname",
+      "nome_ue": "Suriname",
+      "iso2": "SR",
+      "iso3": "SUR",
+      "is_group": false
+    },
+    "752": {
+      "nome": "Sweden",
+      "nome_ue": "União Europeia",
+      "iso2": "SE",
+      "iso3": "SWE",
+      "is_group": false
+    },
+    "757": {
+      "nome": "Switzerland",
+      "nome_ue": "Switzerland",
+      "iso2": "CH",
+      "iso3": "CHE",
+      "is_group": false
+    },
+    "760": {
+      "nome": "Syria",
+      "nome_ue": "Syria",
+      "iso2": "SY",
+      "iso3": "SYR",
+      "is_group": false
+    },
+    "762": {
+      "nome": "Tajikistan",
+      "nome_ue": "Tajikistan",
+      "iso2": "TJ",
+      "iso3": "TJK",
+      "is_group": false
+    },
+    "835": {
+      "nome": "Tanganyika (...1964)",
+      "nome_ue": "Tanganyika (...1964)",
+      "iso2": "",
+      "iso3": "_TK",
+      "is_group": false
+    },
+    "764": {
+      "nome": "Thailand",
+      "nome_ue": "Thailand",
+      "iso2": "TH",
+      "iso3": "THA",
+      "is_group": false
+    },
+    "626": {
+      "nome": "Timor-Leste",
+      "nome_ue": "Timor-Leste",
+      "iso2": "TL",
+      "iso3": "TLS",
+      "is_group": false
+    },
+    "768": {
+      "nome": "Togo",
+      "nome_ue": "Togo",
+      "iso2": "TG",
+      "iso3": "TGO",
+      "is_group": false
+    },
+    "772": {
+      "nome": "Tokelau",
+      "nome_ue": "Tokelau",
+      "iso2": "TK",
+      "iso3": "TKL",
+      "is_group": false
+    },
+    "776": {
+      "nome": "Tonga",
+      "nome_ue": "Tonga",
+      "iso2": "TO",
+      "iso3": "TON",
+      "is_group": false
+    },
+    "780": {
+      "nome": "Trinidad and Tobago",
+      "nome_ue": "Trinidad and Tobago",
+      "iso2": "TT",
+      "iso3": "TTO",
+      "is_group": false
+    },
+    "788": {
+      "nome": "Tunisia",
+      "nome_ue": "Tunisia",
+      "iso2": "TN",
+      "iso3": "TUN",
+      "is_group": false
+    },
+    "792": {
+      "nome": "Türkiye",
+      "nome_ue": "Türkiye",
+      "iso2": "TR",
+      "iso3": "TUR",
+      "is_group": false
+    },
+    "795": {
+      "nome": "Turkmenistan",
+      "nome_ue": "Turkmenistan",
+      "iso2": "TM",
+      "iso3": "TKM",
+      "is_group": false
+    },
+    "796": {
+      "nome": "Turks and Caicos Isds",
+      "nome_ue": "Turks and Caicos Isds",
+      "iso2": "TC",
+      "iso3": "TCA",
+      "is_group": false
+    },
+    "798": {
+      "nome": "Tuvalu",
+      "nome_ue": "Tuvalu",
+      "iso2": "TV",
+      "iso3": "TUV",
+      "is_group": false
+    },
+    "800": {
+      "nome": "Uganda",
+      "nome_ue": "Uganda",
+      "iso2": "UG",
+      "iso3": "UGA",
+      "is_group": false
+    },
+    "804": {
+      "nome": "Ukraine",
+      "nome_ue": "Ukraine",
+      "iso2": "UA",
+      "iso3": "UKR",
+      "is_group": false
+    },
+    "784": {
+      "nome": "United Arab Emirates",
+      "nome_ue": "United Arab Emirates",
+      "iso2": "AE",
+      "iso3": "ARE",
+      "is_group": false
+    },
+    "826": {
+      "nome": "United Kingdom",
+      "nome_ue": "United Kingdom",
+      "iso2": "GB",
+      "iso3": "GBR",
+      "is_group": false
+    },
+    "834": {
+      "nome": "United Rep. of Tanzania",
+      "nome_ue": "United Rep. of Tanzania",
+      "iso2": "TZ",
+      "iso3": "TZA",
+      "is_group": false
+    },
+    "858": {
+      "nome": "Uruguay",
+      "nome_ue": "Uruguay",
+      "iso2": "UY",
+      "iso3": "URY",
+      "is_group": false
+    },
+    "850": {
+      "nome": "US Virgin Isds (...1980)",
+      "nome_ue": "US Virgin Isds (...1980)",
+      "iso2": "VI",
+      "iso3": "VIR",
+      "is_group": false
+    },
+    "842": {
+      "nome": "USA",
+      "nome_ue": "USA",
+      "iso2": "US",
+      "iso3": "USA",
+      "is_group": false
+    },
+    "841": {
+      "nome": "USA and Puerto Rico (...1980)",
+      "nome_ue": "USA and Puerto Rico (...1980)",
+      "iso2": "US",
+      "iso3": "USA",
+      "is_group": false
+    },
+    "810": {
+      "nome": "USSR (...1990)",
+      "nome_ue": "USSR (...1990)",
+      "iso2": "SU",
+      "iso3": "SUN",
+      "is_group": false
+    },
+    "860": {
+      "nome": "Uzbekistan",
+      "nome_ue": "Uzbekistan",
+      "iso2": "UZ",
+      "iso3": "UZB",
+      "is_group": false
+    },
+    "548": {
+      "nome": "Vanuatu",
+      "nome_ue": "Vanuatu",
+      "iso2": "VU",
+      "iso3": "VUT",
+      "is_group": false
+    },
+    "862": {
+      "nome": "Venezuela",
+      "nome_ue": "Venezuela",
+      "iso2": "VE",
+      "iso3": "VEN",
+      "is_group": false
+    },
+    "704": {
+      "nome": "Viet Nam",
+      "nome_ue": "Viet Nam",
+      "iso2": "VN",
+      "iso3": "VNM",
+      "is_group": false
+    },
+    "876": {
+      "nome": "Wallis and Futuna Isds",
+      "nome_ue": "Wallis and Futuna Isds",
+      "iso2": "WF",
+      "iso3": "WLF",
+      "is_group": false
+    },
+    "887": {
+      "nome": "Yemen",
+      "nome_ue": "Yemen",
+      "iso2": "YE",
+      "iso3": "YEM",
+      "is_group": false
+    },
+    "890": {
+      "nome": "Yugoslavia (...1991)",
+      "nome_ue": "Yugoslavia (...1991)",
+      "iso2": "YU",
+      "iso3": "YUG",
+      "is_group": false
+    },
+    "894": {
+      "nome": "Zambia",
+      "nome_ue": "Zambia",
+      "iso2": "ZM",
+      "iso3": "ZMB",
+      "is_group": false
+    },
+    "836": {
+      "nome": "Zanzibar and Pemba Isd (...1964)",
+      "nome_ue": "Zanzibar and Pemba Isd (...1964)",
+      "iso2": "",
+      "iso3": "_ZP",
+      "is_group": false
+    },
+    "716": {
+      "nome": "Zimbabwe",
+      "nome_ue": "Zimbabwe",
+      "iso2": "ZW",
+      "iso3": "ZWE",
+      "is_group": false
+    }
+  },
+  "partners": {
+    "004": {
+      "nome": "Afghanistan",
+      "nome_ue": "Afghanistan",
+      "iso2": "AF",
+      "iso3": "AFG",
+      "is_group": false
+    },
+    "472": {
+      "nome": "Africa CAMEU region, nes",
+      "nome_ue": "Africa CAMEU region, nes",
+      "iso2": "",
+      "iso3": "_AC",
+      "is_group": false
+    },
+    "248": {
+      "nome": "Åland Islands",
+      "nome_ue": "Åland Islands",
+      "iso2": "AX",
+      "iso3": "ALA",
+      "is_group": false
+    },
+    "008": {
+      "nome": "Albania",
+      "nome_ue": "Albania",
+      "iso2": "AL",
+      "iso3": "ALB",
+      "is_group": false
+    },
+    "012": {
+      "nome": "Algeria",
+      "nome_ue": "Algeria",
+      "iso2": "DZ",
+      "iso3": "DZA",
+      "is_group": false
+    },
+    "016": {
+      "nome": "American Samoa",
+      "nome_ue": "American Samoa",
+      "iso2": "AS",
+      "iso3": "ASM",
+      "is_group": false
+    },
+    "020": {
+      "nome": "Andorra",
+      "nome_ue": "Andorra",
+      "iso2": "AD",
+      "iso3": "AND",
+      "is_group": false
+    },
+    "024": {
+      "nome": "Angola",
+      "nome_ue": "Angola",
+      "iso2": "AO",
+      "iso3": "AGO",
+      "is_group": false
+    },
+    "660": {
+      "nome": "Anguilla",
+      "nome_ue": "Anguilla",
+      "iso2": "AI",
+      "iso3": "AIA",
+      "is_group": false
+    },
+    "010": {
+      "nome": "Antarctica",
+      "nome_ue": "Antarctica",
+      "iso2": "AQ",
+      "iso3": "ATA",
+      "is_group": false
+    },
+    "028": {
+      "nome": "Antigua and Barbuda",
+      "nome_ue": "Antigua and Barbuda",
+      "iso2": "AG",
+      "iso3": "ATG",
+      "is_group": false
+    },
+    "886": {
+      "nome": "Arab Rep. of Yemen (...1990)",
+      "nome_ue": "Arab Rep. of Yemen (...1990)",
+      "iso2": "YE",
+      "iso3": "YEM",
+      "is_group": false
+    },
+    "899": {
+      "nome": "Areas, nes",
+      "nome_ue": "Areas, nes",
+      "iso2": "",
+      "iso3": "_X",
+      "is_group": false
+    },
+    "032": {
+      "nome": "Argentina",
+      "nome_ue": "Argentina",
+      "iso2": "AR",
+      "iso3": "ARG",
+      "is_group": false
+    },
+    "051": {
+      "nome": "Armenia",
+      "nome_ue": "Armenia",
+      "iso2": "AM",
+      "iso3": "ARM",
+      "is_group": false
+    },
+    "533": {
+      "nome": "Aruba",
+      "nome_ue": "Aruba",
+      "iso2": "AW",
+      "iso3": "ABW",
+      "is_group": false
+    },
+    "036": {
+      "nome": "Australia",
+      "nome_ue": "Australia",
+      "iso2": "AU",
+      "iso3": "AUS",
+      "is_group": false
+    },
+    "040": {
+      "nome": "Austria",
+      "nome_ue": "União Europeia",
+      "iso2": "AT",
+      "iso3": "AUT",
+      "is_group": false
+    },
+    "031": {
+      "nome": "Azerbaijan",
+      "nome_ue": "Azerbaijan",
+      "iso2": "AZ",
+      "iso3": "AZE",
+      "is_group": false
+    },
+    "044": {
+      "nome": "Bahamas",
+      "nome_ue": "Bahamas",
+      "iso2": "BS",
+      "iso3": "BHS",
+      "is_group": false
+    },
+    "048": {
+      "nome": "Bahrain",
+      "nome_ue": "Bahrain",
+      "iso2": "BH",
+      "iso3": "BHR",
+      "is_group": false
+    },
+    "050": {
+      "nome": "Bangladesh",
+      "nome_ue": "Bangladesh",
+      "iso2": "BD",
+      "iso3": "BGD",
+      "is_group": false
+    },
+    "052": {
+      "nome": "Barbados",
+      "nome_ue": "Barbados",
+      "iso2": "BB",
+      "iso3": "BRB",
+      "is_group": false
+    },
+    "112": {
+      "nome": "Belarus",
+      "nome_ue": "Belarus",
+      "iso2": "BY",
+      "iso3": "BLR",
+      "is_group": false
+    },
+    "056": {
+      "nome": "Belgium",
+      "nome_ue": "União Europeia",
+      "iso2": "BE",
+      "iso3": "BEL",
+      "is_group": false
+    },
+    "058": {
+      "nome": "Belgium-Luxembourg (...1998)",
+      "nome_ue": "Belgium-Luxembourg (...1998)",
+      "iso2": "BE",
+      "iso3": "BEL",
+      "is_group": false
+    },
+    "084": {
+      "nome": "Belize",
+      "nome_ue": "Belize",
+      "iso2": "BZ",
+      "iso3": "BLZ",
+      "is_group": false
+    },
+    "204": {
+      "nome": "Benin",
+      "nome_ue": "Benin",
+      "iso2": "BJ",
+      "iso3": "BEN",
+      "is_group": false
+    },
+    "060": {
+      "nome": "Bermuda",
+      "nome_ue": "Bermuda",
+      "iso2": "BM",
+      "iso3": "BMU",
+      "is_group": false
+    },
+    "064": {
+      "nome": "Bhutan",
+      "nome_ue": "Bhutan",
+      "iso2": "BT",
+      "iso3": "BTN",
+      "is_group": false
+    },
+    "068": {
+      "nome": "Bolivia (Plurinational State of)",
+      "nome_ue": "Bolivia (Plurinational State of)",
+      "iso2": "BO",
+      "iso3": "BOL",
+      "is_group": false
+    },
+    "535": {
+      "nome": "Bonaire",
+      "nome_ue": "Bonaire",
+      "iso2": "BQ",
+      "iso3": "BES",
+      "is_group": false
+    },
+    "070": {
+      "nome": "Bosnia Herzegovina",
+      "nome_ue": "Bosnia Herzegovina",
+      "iso2": "BA",
+      "iso3": "BIH",
+      "is_group": false
+    },
+    "072": {
+      "nome": "Botswana",
+      "nome_ue": "Botswana",
+      "iso2": "BW",
+      "iso3": "BWA",
+      "is_group": false
+    },
+    "074": {
+      "nome": "Bouvet Island",
+      "nome_ue": "Bouvet Island",
+      "iso2": "BV",
+      "iso3": "BVT",
+      "is_group": false
+    },
+    "080": {
+      "nome": "Br. Antarctic Terr.",
+      "nome_ue": "Br. Antarctic Terr.",
+      "iso2": "BQ",
+      "iso3": "ATB",
+      "is_group": false
+    },
+    "086": {
+      "nome": "Br. Indian Ocean Terr.",
+      "nome_ue": "Br. Indian Ocean Terr.",
+      "iso2": "IO",
+      "iso3": "IOT",
+      "is_group": false
+    },
+    "092": {
+      "nome": "Br. Virgin Isds",
+      "nome_ue": "Br. Virgin Isds",
+      "iso2": "VG",
+      "iso3": "VGB",
+      "is_group": false
+    },
+    "076": {
+      "nome": "Brazil",
+      "nome_ue": "Brazil",
+      "iso2": "BR",
+      "iso3": "BRA",
+      "is_group": false
+    },
+    "096": {
+      "nome": "Brunei Darussalam",
+      "nome_ue": "Brunei Darussalam",
+      "iso2": "BN",
+      "iso3": "BRN",
+      "is_group": false
+    },
+    "100": {
+      "nome": "Bulgaria",
+      "nome_ue": "União Europeia",
+      "iso2": "BG",
+      "iso3": "BGR",
+      "is_group": false
+    },
+    "837": {
+      "nome": "Bunkers",
+      "nome_ue": "Bunkers",
+      "iso2": "",
+      "iso3": "X1",
+      "is_group": false
+    },
+    "854": {
+      "nome": "Burkina Faso",
+      "nome_ue": "Burkina Faso",
+      "iso2": "BF",
+      "iso3": "BFA",
+      "is_group": false
+    },
+    "108": {
+      "nome": "Burundi",
+      "nome_ue": "Burundi",
+      "iso2": "BI",
+      "iso3": "BDI",
+      "is_group": false
+    },
+    "132": {
+      "nome": "Cabo Verde",
+      "nome_ue": "Cabo Verde",
+      "iso2": "CV",
+      "iso3": "CPV",
+      "is_group": false
+    },
+    "471": {
+      "nome": "CACM, nes",
+      "nome_ue": "CACM, nes",
+      "iso2": "",
+      "iso3": "R91",
+      "is_group": false
+    },
+    "116": {
+      "nome": "Cambodia",
+      "nome_ue": "Cambodia",
+      "iso2": "KH",
+      "iso3": "KHM",
+      "is_group": false
+    },
+    "120": {
+      "nome": "Cameroon",
+      "nome_ue": "Cameroon",
+      "iso2": "CM",
+      "iso3": "CMR",
+      "is_group": false
+    },
+    "124": {
+      "nome": "Canada",
+      "nome_ue": "Canada",
+      "iso2": "CA",
+      "iso3": "CAN",
+      "is_group": false
+    },
+    "129": {
+      "nome": "Caribbean, nes",
+      "nome_ue": "Caribbean, nes",
+      "iso2": "",
+      "iso3": "A49",
+      "is_group": false
+    },
+    "136": {
+      "nome": "Cayman Isds",
+      "nome_ue": "Cayman Isds",
+      "iso2": "KY",
+      "iso3": "CYM",
+      "is_group": false
+    },
+    "140": {
+      "nome": "Central African Rep.",
+      "nome_ue": "Central African Rep.",
+      "iso2": "CF",
+      "iso3": "CAF",
+      "is_group": false
+    },
+    "148": {
+      "nome": "Chad",
+      "nome_ue": "Chad",
+      "iso2": "TD",
+      "iso3": "TCD",
+      "is_group": false
+    },
+    "830": {
+      "nome": "Channel Islands",
+      "nome_ue": "Channel Islands",
+      "iso2": "",
+      "iso3": "_CI",
+      "is_group": false
+    },
+    "152": {
+      "nome": "Chile",
+      "nome_ue": "Chile",
+      "iso2": "CL",
+      "iso3": "CHL",
+      "is_group": false
+    },
+    "156": {
+      "nome": "China",
+      "nome_ue": "China",
+      "iso2": "CN",
+      "iso3": "CHN",
+      "is_group": false
+    },
+    "344": {
+      "nome": "China, Hong Kong SAR",
+      "nome_ue": "China, Hong Kong SAR",
+      "iso2": "HK",
+      "iso3": "HKG",
+      "is_group": false
+    },
+    "446": {
+      "nome": "China, Macao SAR",
+      "nome_ue": "China, Macao SAR",
+      "iso2": "MO",
+      "iso3": "MAC",
+      "is_group": false
+    },
+    "162": {
+      "nome": "Christmas Isds",
+      "nome_ue": "Christmas Isds",
+      "iso2": "CX",
+      "iso3": "CXR",
+      "is_group": false
+    },
+    "166": {
+      "nome": "Cocos Isds",
+      "nome_ue": "Cocos Isds",
+      "iso2": "CC",
+      "iso3": "CCK",
+      "is_group": false
+    },
+    "170": {
+      "nome": "Colombia",
+      "nome_ue": "Colombia",
+      "iso2": "CO",
+      "iso3": "COL",
+      "is_group": false
+    },
+    "174": {
+      "nome": "Comoros",
+      "nome_ue": "Comoros",
+      "iso2": "KM",
+      "iso3": "COM",
+      "is_group": false
+    },
+    "178": {
+      "nome": "Congo",
+      "nome_ue": "Congo",
+      "iso2": "CG",
+      "iso3": "COG",
+      "is_group": false
+    },
+    "184": {
+      "nome": "Cook Isds",
+      "nome_ue": "Cook Isds",
+      "iso2": "CK",
+      "iso3": "COK",
+      "is_group": false
+    },
+    "188": {
+      "nome": "Costa Rica",
+      "nome_ue": "Costa Rica",
+      "iso2": "CR",
+      "iso3": "CRI",
+      "is_group": false
+    },
+    "384": {
+      "nome": "Côte d'Ivoire",
+      "nome_ue": "Côte d'Ivoire",
+      "iso2": "CI",
+      "iso3": "CIV",
+      "is_group": false
+    },
+    "191": {
+      "nome": "Croatia",
+      "nome_ue": "União Europeia",
+      "iso2": "HR",
+      "iso3": "HRV",
+      "is_group": false
+    },
+    "192": {
+      "nome": "Cuba",
+      "nome_ue": "Cuba",
+      "iso2": "CU",
+      "iso3": "CUB",
+      "is_group": false
+    },
+    "531": {
+      "nome": "Curaçao",
+      "nome_ue": "Curaçao",
+      "iso2": "CW",
+      "iso3": "CUW",
+      "is_group": false
+    },
+    "196": {
+      "nome": "Cyprus",
+      "nome_ue": "União Europeia",
+      "iso2": "CY",
+      "iso3": "CYP",
+      "is_group": false
+    },
+    "203": {
+      "nome": "Czechia",
+      "nome_ue": "União Europeia",
+      "iso2": "CZ",
+      "iso3": "CZE",
+      "is_group": false
+    },
+    "200": {
+      "nome": "Czechoslovakia (...1992)",
+      "nome_ue": "Czechoslovakia (...1992)",
+      "iso2": "CS",
+      "iso3": "CSK",
+      "is_group": false
+    },
+    "408": {
+      "nome": "Dem. People's Rep. of Korea",
+      "nome_ue": "Dem. People's Rep. of Korea",
+      "iso2": "KP",
+      "iso3": "PRK",
+      "is_group": false
+    },
+    "278": {
+      "nome": "Dem. Rep. of Germany (...1990)",
+      "nome_ue": "Dem. Rep. of Germany (...1990)",
+      "iso2": "DD",
+      "iso3": "DDR",
+      "is_group": false
+    },
+    "180": {
+      "nome": "Dem. Rep. of the Congo",
+      "nome_ue": "Dem. Rep. of the Congo",
+      "iso2": "CD",
+      "iso3": "COD",
+      "is_group": false
+    },
+    "866": {
+      "nome": "Dem. Rep. of Vietnam (...1974)",
+      "nome_ue": "Dem. Rep. of Vietnam (...1974)",
+      "iso2": "VD",
+      "iso3": "VDR",
+      "is_group": false
+    },
+    "720": {
+      "nome": "Dem. Yemen (...1990)",
+      "nome_ue": "Dem. Yemen (...1990)",
+      "iso2": "YD",
+      "iso3": "YMD",
+      "is_group": false
+    },
+    "208": {
+      "nome": "Denmark",
+      "nome_ue": "União Europeia",
+      "iso2": "DK",
+      "iso3": "DNK",
+      "is_group": false
+    },
+    "262": {
+      "nome": "Djibouti",
+      "nome_ue": "Djibouti",
+      "iso2": "DJ",
+      "iso3": "DJI",
+      "is_group": false
+    },
+    "212": {
+      "nome": "Dominica",
+      "nome_ue": "Dominica",
+      "iso2": "DM",
+      "iso3": "DMA",
+      "is_group": false
+    },
+    "214": {
+      "nome": "Dominican Rep.",
+      "nome_ue": "Dominican Rep.",
+      "iso2": "DO",
+      "iso3": "DOM",
+      "is_group": false
+    },
+    "588": {
+      "nome": "East and West Pakistan (...1971)",
+      "nome_ue": "East and West Pakistan (...1971)",
+      "iso2": "PK",
+      "iso3": "PAK",
+      "is_group": false
+    },
+    "221": {
+      "nome": "Eastern Europe, nes",
+      "nome_ue": "Eastern Europe, nes",
+      "iso2": "",
+      "iso3": "E29",
+      "is_group": false
+    },
+    "218": {
+      "nome": "Ecuador",
+      "nome_ue": "Ecuador",
+      "iso2": "EC",
+      "iso3": "ECU",
+      "is_group": false
+    },
+    "818": {
+      "nome": "Egypt",
+      "nome_ue": "Egypt",
+      "iso2": "EG",
+      "iso3": "EGY",
+      "is_group": false
+    },
+    "222": {
+      "nome": "El Salvador",
+      "nome_ue": "El Salvador",
+      "iso2": "SV",
+      "iso3": "SLV",
+      "is_group": false
+    },
+    "226": {
+      "nome": "Equatorial Guinea",
+      "nome_ue": "Equatorial Guinea",
+      "iso2": "GQ",
+      "iso3": "GNQ",
+      "is_group": false
+    },
+    "232": {
+      "nome": "Eritrea",
+      "nome_ue": "Eritrea",
+      "iso2": "ER",
+      "iso3": "ERI",
+      "is_group": false
+    },
+    "233": {
+      "nome": "Estonia",
+      "nome_ue": "União Europeia",
+      "iso2": "EE",
+      "iso3": "EST",
+      "is_group": false
+    },
+    "748": {
+      "nome": "Eswatini",
+      "nome_ue": "Eswatini",
+      "iso2": "SZ",
+      "iso3": "SWZ",
+      "is_group": false
+    },
+    "231": {
+      "nome": "Ethiopia",
+      "nome_ue": "Ethiopia",
+      "iso2": "ET",
+      "iso3": "ETH",
+      "is_group": false
+    },
+    "230": {
+      "nome": "Ethiopia (...1992)",
+      "nome_ue": "Ethiopia (...1992)",
+      "iso2": "ET",
+      "iso3": "ETH",
+      "is_group": false
+    },
+    "697": {
+      "nome": "Europe EFTA, nes",
+      "nome_ue": "Europe EFTA, nes",
+      "iso2": "",
+      "iso3": "R20",
+      "is_group": false
+    },
+    "492": {
+      "nome": "Europe EU, nes",
+      "nome_ue": "Europe EU, nes",
+      "iso2": "MC",
+      "iso3": "MCO",
+      "is_group": false
+    },
+    "234": {
+      "nome": "Faroe Isds",
+      "nome_ue": "Faroe Isds",
+      "iso2": "FO",
+      "iso3": "FRO",
+      "is_group": false
+    },
+    "238": {
+      "nome": "Falkland Isds (Malvinas)",
+      "nome_ue": "Falkland Isds (Malvinas)",
+      "iso2": "FK",
+      "iso3": "FLK",
+      "is_group": false
+    },
+    "280": {
+      "nome": "Fed. Rep. of Germany (...1990)",
+      "nome_ue": "Fed. Rep. of Germany (...1990)",
+      "iso2": "DE",
+      "iso3": "DEU",
+      "is_group": false
+    },
+    "242": {
+      "nome": "Fiji",
+      "nome_ue": "Fiji",
+      "iso2": "FJ",
+      "iso3": "FJI",
+      "is_group": false
+    },
+    "246": {
+      "nome": "Finland",
+      "nome_ue": "União Europeia",
+      "iso2": "FI",
+      "iso3": "FIN",
+      "is_group": false
+    },
+    "260": {
+      "nome": "Fr. South Antarctic Terr.",
+      "nome_ue": "Fr. South Antarctic Terr.",
+      "iso2": "TF",
+      "iso3": "ATF",
+      "is_group": false
+    },
+    "251": {
+      "nome": "France",
+      "nome_ue": "União Europeia",
+      "iso2": "FR",
+      "iso3": "FRA",
+      "is_group": false
+    },
+    "838": {
+      "nome": "Free Zones",
+      "nome_ue": "Free Zones",
+      "iso2": "",
+      "iso3": "X2",
+      "is_group": false
+    },
+    "254": {
+      "nome": "French Guiana (Overseas France)",
+      "nome_ue": "French Guiana (Overseas France)",
+      "iso2": "GF",
+      "iso3": "GUF",
+      "is_group": false
+    },
+    "258": {
+      "nome": "French Polynesia",
+      "nome_ue": "French Polynesia",
+      "iso2": "PF",
+      "iso3": "PYF",
+      "is_group": false
+    },
+    "583": {
+      "nome": "FS Micronesia",
+      "nome_ue": "FS Micronesia",
+      "iso2": "FM",
+      "iso3": "FSM",
+      "is_group": false
+    },
+    "266": {
+      "nome": "Gabon",
+      "nome_ue": "Gabon",
+      "iso2": "GA",
+      "iso3": "GAB",
+      "is_group": false
+    },
+    "270": {
+      "nome": "Gambia",
+      "nome_ue": "Gambia",
+      "iso2": "GM",
+      "iso3": "GMB",
+      "is_group": false
+    },
+    "268": {
+      "nome": "Georgia",
+      "nome_ue": "Georgia",
+      "iso2": "GE",
+      "iso3": "GEO",
+      "is_group": false
+    },
+    "276": {
+      "nome": "Germany",
+      "nome_ue": "União Europeia",
+      "iso2": "DE",
+      "iso3": "DEU",
+      "is_group": false
+    },
+    "288": {
+      "nome": "Ghana",
+      "nome_ue": "Ghana",
+      "iso2": "GH",
+      "iso3": "GHA",
+      "is_group": false
+    },
+    "292": {
+      "nome": "Gibraltar",
+      "nome_ue": "Gibraltar",
+      "iso2": "GI",
+      "iso3": "GIB",
+      "is_group": false
+    },
+    "300": {
+      "nome": "Greece",
+      "nome_ue": "União Europeia",
+      "iso2": "GR",
+      "iso3": "GRC",
+      "is_group": false
+    },
+    "304": {
+      "nome": "Greenland",
+      "nome_ue": "Greenland",
+      "iso2": "GL",
+      "iso3": "GRL",
+      "is_group": false
+    },
+    "308": {
+      "nome": "Grenada",
+      "nome_ue": "Grenada",
+      "iso2": "GD",
+      "iso3": "GRD",
+      "is_group": false
+    },
+    "312": {
+      "nome": "Guadeloupe (Overseas France)",
+      "nome_ue": "Guadeloupe (Overseas France)",
+      "iso2": "GP",
+      "iso3": "GLP",
+      "is_group": false
+    },
+    "316": {
+      "nome": "Guam",
+      "nome_ue": "Guam",
+      "iso2": "GU",
+      "iso3": "GUM",
+      "is_group": false
+    },
+    "320": {
+      "nome": "Guatemala",
+      "nome_ue": "Guatemala",
+      "iso2": "GT",
+      "iso3": "GTM",
+      "is_group": false
+    },
+    "831": {
+      "nome": "Guernsey",
+      "nome_ue": "Guernsey",
+      "iso2": "GG",
+      "iso3": "GGY",
+      "is_group": false
+    },
+    "324": {
+      "nome": "Guinea",
+      "nome_ue": "Guinea",
+      "iso2": "GN",
+      "iso3": "GIN",
+      "is_group": false
+    },
+    "624": {
+      "nome": "Guinea-Bissau",
+      "nome_ue": "Guinea-Bissau",
+      "iso2": "GW",
+      "iso3": "GNB",
+      "is_group": false
+    },
+    "328": {
+      "nome": "Guyana",
+      "nome_ue": "Guyana",
+      "iso2": "GY",
+      "iso3": "GUY",
+      "is_group": false
+    },
+    "332": {
+      "nome": "Haiti",
+      "nome_ue": "Haiti",
+      "iso2": "HT",
+      "iso3": "HTI",
+      "is_group": false
+    },
+    "334": {
+      "nome": "Heard Island and McDonald Islands",
+      "nome_ue": "Heard Island and McDonald Islands",
+      "iso2": "HM",
+      "iso3": "HMD",
+      "is_group": false
+    },
+    "336": {
+      "nome": "Holy See (Vatican City State)",
+      "nome_ue": "Holy See (Vatican City State)",
+      "iso2": "VA",
+      "iso3": "VAT",
+      "is_group": false
+    },
+    "340": {
+      "nome": "Honduras",
+      "nome_ue": "Honduras",
+      "iso2": "HN",
+      "iso3": "HND",
+      "is_group": false
+    },
+    "348": {
+      "nome": "Hungary",
+      "nome_ue": "União Europeia",
+      "iso2": "HU",
+      "iso3": "HUN",
+      "is_group": false
+    },
+    "352": {
+      "nome": "Iceland",
+      "nome_ue": "Iceland",
+      "iso2": "IS",
+      "iso3": "ISL",
+      "is_group": false
+    },
+    "699": {
+      "nome": "India",
+      "nome_ue": "India",
+      "iso2": "IN",
+      "iso3": "IND",
+      "is_group": false
+    },
+    "356": {
+      "nome": "India (...1974)",
+      "nome_ue": "India (...1974)",
+      "iso2": "IN",
+      "iso3": "IND",
+      "is_group": false
+    },
+    "360": {
+      "nome": "Indonesia",
+      "nome_ue": "Indonesia",
+      "iso2": "ID",
+      "iso3": "IDN",
+      "is_group": false
+    },
+    "364": {
+      "nome": "Iran",
+      "nome_ue": "Iran",
+      "iso2": "IR",
+      "iso3": "IRN",
+      "is_group": false
+    },
+    "368": {
+      "nome": "Iraq",
+      "nome_ue": "Iraq",
+      "iso2": "IQ",
+      "iso3": "IRQ",
+      "is_group": false
+    },
+    "372": {
+      "nome": "Ireland",
+      "nome_ue": "União Europeia",
+      "iso2": "IE",
+      "iso3": "IRL",
+      "is_group": false
+    },
+    "833": {
+      "nome": "Isle of Man",
+      "nome_ue": "Isle of Man",
+      "iso2": "IM",
+      "iso3": "IMN",
+      "is_group": false
+    },
+    "376": {
+      "nome": "Israel",
+      "nome_ue": "Israel",
+      "iso2": "IL",
+      "iso3": "ISR",
+      "is_group": false
+    },
+    "380": {
+      "nome": "Italy",
+      "nome_ue": "União Europeia",
+      "iso2": "IT",
+      "iso3": "ITA",
+      "is_group": false
+    },
+    "388": {
+      "nome": "Jamaica",
+      "nome_ue": "Jamaica",
+      "iso2": "JM",
+      "iso3": "JAM",
+      "is_group": false
+    },
+    "392": {
+      "nome": "Japan",
+      "nome_ue": "Japan",
+      "iso2": "JP",
+      "iso3": "JPN",
+      "is_group": false
+    },
+    "832": {
+      "nome": "Jersey",
+      "nome_ue": "Jersey",
+      "iso2": "JE",
+      "iso3": "JEY",
+      "is_group": false
+    },
+    "400": {
+      "nome": "Jordan",
+      "nome_ue": "Jordan",
+      "iso2": "JO",
+      "iso3": "JOR",
+      "is_group": false
+    },
+    "398": {
+      "nome": "Kazakhstan",
+      "nome_ue": "Kazakhstan",
+      "iso2": "KZ",
+      "iso3": "KAZ",
+      "is_group": false
+    },
+    "404": {
+      "nome": "Kenya",
+      "nome_ue": "Kenya",
+      "iso2": "KE",
+      "iso3": "KEN",
+      "is_group": false
+    },
+    "296": {
+      "nome": "Kiribati",
+      "nome_ue": "Kiribati",
+      "iso2": "KI",
+      "iso3": "KIR",
+      "is_group": false
+    },
+    "412": {
+      "nome": "Kosovo",
+      "nome_ue": "Kosovo",
+      "iso2": "",
+      "iso3": "_KS",
+      "is_group": false
+    },
+    "414": {
+      "nome": "Kuwait",
+      "nome_ue": "Kuwait",
+      "iso2": "KW",
+      "iso3": "KWT",
+      "is_group": false
+    },
+    "417": {
+      "nome": "Kyrgyzstan",
+      "nome_ue": "Kyrgyzstan",
+      "iso2": "KG",
+      "iso3": "KGZ",
+      "is_group": false
+    },
+    "473": {
+      "nome": "LAIA, nes",
+      "nome_ue": "LAIA, nes",
+      "iso2": "",
+      "iso3": "A79",
+      "is_group": false
+    },
+    "418": {
+      "nome": "Lao People's Dem. Rep.",
+      "nome_ue": "Lao People's Dem. Rep.",
+      "iso2": "LA",
+      "iso3": "LAO",
+      "is_group": false
+    },
+    "428": {
+      "nome": "Latvia",
+      "nome_ue": "União Europeia",
+      "iso2": "LV",
+      "iso3": "LVA",
+      "is_group": false
+    },
+    "422": {
+      "nome": "Lebanon",
+      "nome_ue": "Lebanon",
+      "iso2": "LB",
+      "iso3": "LBN",
+      "is_group": false
+    },
+    "426": {
+      "nome": "Lesotho",
+      "nome_ue": "Lesotho",
+      "iso2": "LS",
+      "iso3": "LSO",
+      "is_group": false
+    },
+    "430": {
+      "nome": "Liberia",
+      "nome_ue": "Liberia",
+      "iso2": "LR",
+      "iso3": "LBR",
+      "is_group": false
+    },
+    "434": {
+      "nome": "Libya",
+      "nome_ue": "Libya",
+      "iso2": "LY",
+      "iso3": "LBY",
+      "is_group": false
+    },
+    "438": {
+      "nome": "Liechtenstein",
+      "nome_ue": "Liechtenstein",
+      "iso2": "LI",
+      "iso3": "LIE",
+      "is_group": false
+    },
+    "440": {
+      "nome": "Lithuania",
+      "nome_ue": "União Europeia",
+      "iso2": "LT",
+      "iso3": "LTU",
+      "is_group": false
+    },
+    "442": {
+      "nome": "Luxembourg",
+      "nome_ue": "União Europeia",
+      "iso2": "LU",
+      "iso3": "LUX",
+      "is_group": false
+    },
+    "450": {
+      "nome": "Madagascar",
+      "nome_ue": "Madagascar",
+      "iso2": "MG",
+      "iso3": "MDG",
+      "is_group": false
+    },
+    "454": {
+      "nome": "Malawi",
+      "nome_ue": "Malawi",
+      "iso2": "MW",
+      "iso3": "MWI",
+      "is_group": false
+    },
+    "458": {
+      "nome": "Malaysia",
+      "nome_ue": "Malaysia",
+      "iso2": "MY",
+      "iso3": "MYS",
+      "is_group": false
+    },
+    "462": {
+      "nome": "Maldives",
+      "nome_ue": "Maldives",
+      "iso2": "MV",
+      "iso3": "MDV",
+      "is_group": false
+    },
+    "466": {
+      "nome": "Mali",
+      "nome_ue": "Mali",
+      "iso2": "ML",
+      "iso3": "MLI",
+      "is_group": false
+    },
+    "470": {
+      "nome": "Malta",
+      "nome_ue": "União Europeia",
+      "iso2": "MT",
+      "iso3": "MLT",
+      "is_group": false
+    },
+    "584": {
+      "nome": "Marshall Isds",
+      "nome_ue": "Marshall Isds",
+      "iso2": "MH",
+      "iso3": "MHL",
+      "is_group": false
+    },
+    "474": {
+      "nome": "Martinique (Overseas France)",
+      "nome_ue": "Martinique (Overseas France)",
+      "iso2": "MQ",
+      "iso3": "MTQ",
+      "is_group": false
+    },
+    "478": {
+      "nome": "Mauritania",
+      "nome_ue": "Mauritania",
+      "iso2": "MR",
+      "iso3": "MRT",
+      "is_group": false
+    },
+    "480": {
+      "nome": "Mauritius",
+      "nome_ue": "Mauritius",
+      "iso2": "MU",
+      "iso3": "MUS",
+      "is_group": false
+    },
+    "175": {
+      "nome": "Mayotte (Overseas France)",
+      "nome_ue": "Mayotte (Overseas France)",
+      "iso2": "YT",
+      "iso3": "MYT",
+      "is_group": false
+    },
+    "250": {
+      "nome": "Metropolitan France",
+      "nome_ue": "Metropolitan France",
+      "iso2": "FR",
+      "iso3": "FRA",
+      "is_group": false
+    },
+    "484": {
+      "nome": "Mexico",
+      "nome_ue": "Mexico",
+      "iso2": "MX",
+      "iso3": "MEX",
+      "is_group": false
+    },
+    "488": {
+      "nome": "Midway Islands",
+      "nome_ue": "Midway Islands",
+      "iso2": "",
+      "iso3": "_MI",
+      "is_group": false
+    },
+    "496": {
+      "nome": "Mongolia",
+      "nome_ue": "Mongolia",
+      "iso2": "MN",
+      "iso3": "MNG",
+      "is_group": false
+    },
+    "499": {
+      "nome": "Montenegro",
+      "nome_ue": "Montenegro",
+      "iso2": "ME",
+      "iso3": "MNE",
+      "is_group": false
+    },
+    "500": {
+      "nome": "Montserrat",
+      "nome_ue": "Montserrat",
+      "iso2": "MS",
+      "iso3": "MSR",
+      "is_group": false
+    },
+    "504": {
+      "nome": "Morocco",
+      "nome_ue": "Morocco",
+      "iso2": "MA",
+      "iso3": "MAR",
+      "is_group": false
+    },
+    "508": {
+      "nome": "Mozambique",
+      "nome_ue": "Mozambique",
+      "iso2": "MZ",
+      "iso3": "MOZ",
+      "is_group": false
+    },
+    "104": {
+      "nome": "Myanmar",
+      "nome_ue": "Myanmar",
+      "iso2": "MM",
+      "iso3": "MMR",
+      "is_group": false
+    },
+    "580": {
+      "nome": "N. Mariana Isds",
+      "nome_ue": "N. Mariana Isds",
+      "iso2": "MP",
+      "iso3": "MNP",
+      "is_group": false
+    },
+    "516": {
+      "nome": "Namibia",
+      "nome_ue": "Namibia",
+      "iso2": "",
+      "iso3": "NAM",
+      "is_group": false
+    },
+    "520": {
+      "nome": "Naoero",
+      "nome_ue": "Naoero",
+      "iso2": "NR",
+      "iso3": "NRU",
+      "is_group": false
+    },
+    "524": {
+      "nome": "Nepal",
+      "nome_ue": "Nepal",
+      "iso2": "NP",
+      "iso3": "NPL",
+      "is_group": false
+    },
+    "528": {
+      "nome": "Netherlands",
+      "nome_ue": "União Europeia",
+      "iso2": "NL",
+      "iso3": "NLD",
+      "is_group": false
+    },
+    "530": {
+      "nome": "Netherlands Antilles (...2010)",
+      "nome_ue": "Netherlands Antilles (...2010)",
+      "iso2": "AN",
+      "iso3": "ANT",
+      "is_group": false
+    },
+    "532": {
+      "nome": "Netherlands Antilles and Aruba (...1985)",
+      "nome_ue": "Netherlands Antilles and Aruba (...1985)",
+      "iso2": "AN",
+      "iso3": "ANT",
+      "is_group": false
+    },
+    "536": {
+      "nome": "Neutral Zone",
+      "nome_ue": "Neutral Zone",
+      "iso2": "NT",
+      "iso3": "NTZ",
+      "is_group": false
+    },
+    "540": {
+      "nome": "New Caledonia",
+      "nome_ue": "New Caledonia",
+      "iso2": "NC",
+      "iso3": "NCL",
+      "is_group": false
+    },
+    "554": {
+      "nome": "New Zealand",
+      "nome_ue": "New Zealand",
+      "iso2": "NZ",
+      "iso3": "NZL",
+      "is_group": false
+    },
+    "558": {
+      "nome": "Nicaragua",
+      "nome_ue": "Nicaragua",
+      "iso2": "NI",
+      "iso3": "NIC",
+      "is_group": false
+    },
+    "562": {
+      "nome": "Niger",
+      "nome_ue": "Niger",
+      "iso2": "NE",
+      "iso3": "NER",
+      "is_group": false
+    },
+    "566": {
+      "nome": "Nigeria",
+      "nome_ue": "Nigeria",
+      "iso2": "NG",
+      "iso3": "NGA",
+      "is_group": false
+    },
+    "570": {
+      "nome": "Niue",
+      "nome_ue": "Niue",
+      "iso2": "NU",
+      "iso3": "NIU",
+      "is_group": false
+    },
+    "574": {
+      "nome": "Norfolk Isds",
+      "nome_ue": "Norfolk Isds",
+      "iso2": "NF",
+      "iso3": "NFK",
+      "is_group": false
+    },
+    "637": {
+      "nome": "North America and Central America, nes",
+      "nome_ue": "North America and Central America, nes",
+      "iso2": "",
+      "iso3": "A59",
+      "is_group": false
+    },
+    "807": {
+      "nome": "North Macedonia",
+      "nome_ue": "North Macedonia",
+      "iso2": "MK",
+      "iso3": "MKD",
+      "is_group": false
+    },
+    "290": {
+      "nome": "Northern Africa, nes",
+      "nome_ue": "Northern Africa, nes",
+      "iso2": "",
+      "iso3": "F49",
+      "is_group": false
+    },
+    "579": {
+      "nome": "Norway",
+      "nome_ue": "Norway",
+      "iso2": "NO",
+      "iso3": "NOR",
+      "is_group": false
+    },
+    "578": {
+      "nome": "Norway, excluding Svalbard and Jan Mayen",
+      "nome_ue": "Norway, excluding Svalbard and Jan Mayen",
+      "iso2": "NO",
+      "iso3": "NOR",
+      "is_group": false
+    },
+    "527": {
+      "nome": "Oceania, nes",
+      "nome_ue": "Oceania, nes",
+      "iso2": "",
+      "iso3": "O19",
+      "is_group": false
+    },
+    "512": {
+      "nome": "Oman",
+      "nome_ue": "Oman",
+      "iso2": "OM",
+      "iso3": "OMN",
+      "is_group": false
+    },
+    "577": {
+      "nome": "Other Africa, nes",
+      "nome_ue": "Other Africa, nes",
+      "iso2": "",
+      "iso3": "F19",
+      "is_group": false
+    },
+    "490": {
+      "nome": "Other Asia, nes",
+      "nome_ue": "Other Asia, nes",
+      "iso2": "",
+      "iso3": "S19",
+      "is_group": false
+    },
+    "568": {
+      "nome": "Other Europe, nes",
+      "nome_ue": "Other Europe, nes",
+      "iso2": "",
+      "iso3": "E19",
+      "is_group": false
+    },
+    "582": {
+      "nome": "Pacific Isds (...1991)",
+      "nome_ue": "Pacific Isds (...1991)",
+      "iso2": "PC",
+      "iso3": "PCI",
+      "is_group": false
+    },
+    "586": {
+      "nome": "Pakistan",
+      "nome_ue": "Pakistan",
+      "iso2": "PK",
+      "iso3": "PAK",
+      "is_group": false
+    },
+    "585": {
+      "nome": "Palau",
+      "nome_ue": "Palau",
+      "iso2": "PW",
+      "iso3": "PLW",
+      "is_group": false
+    },
+    "591": {
+      "nome": "Panama",
+      "nome_ue": "Panama",
+      "iso2": "PA",
+      "iso3": "PAN",
+      "is_group": false
+    },
+    "590": {
+      "nome": "Panama, excl.Canal Zone (...1977)",
+      "nome_ue": "Panama, excl.Canal Zone (...1977)",
+      "iso2": "PA",
+      "iso3": "PAN",
+      "is_group": false
+    },
+    "592": {
+      "nome": "Panama-Canal-Zone (...1977)",
+      "nome_ue": "Panama-Canal-Zone (...1977)",
+      "iso2": "PZ",
+      "iso3": "PCZ",
+      "is_group": false
+    },
+    "598": {
+      "nome": "Papua New Guinea",
+      "nome_ue": "Papua New Guinea",
+      "iso2": "PG",
+      "iso3": "PNG",
+      "is_group": false
+    },
+    "600": {
+      "nome": "Paraguay",
+      "nome_ue": "Paraguay",
+      "iso2": "PY",
+      "iso3": "PRY",
+      "is_group": false
+    },
+    "459": {
+      "nome": "Peninsula Malaysia (...1963)",
+      "nome_ue": "Peninsula Malaysia (...1963)",
+      "iso2": "",
+      "iso3": "_PM",
+      "is_group": false
+    },
+    "604": {
+      "nome": "Peru",
+      "nome_ue": "Peru",
+      "iso2": "PE",
+      "iso3": "PER",
+      "is_group": false
+    },
+    "608": {
+      "nome": "Philippines",
+      "nome_ue": "Philippines",
+      "iso2": "PH",
+      "iso3": "PHL",
+      "is_group": false
+    },
+    "612": {
+      "nome": "Pitcairn",
+      "nome_ue": "Pitcairn",
+      "iso2": "PN",
+      "iso3": "PCN",
+      "is_group": false
+    },
+    "616": {
+      "nome": "Poland",
+      "nome_ue": "União Europeia",
+      "iso2": "PL",
+      "iso3": "POL",
+      "is_group": false
+    },
+    "620": {
+      "nome": "Portugal",
+      "nome_ue": "União Europeia",
+      "iso2": "PT",
+      "iso3": "PRT",
+      "is_group": false
+    },
+    "630": {
+      "nome": "Puerto Rico",
+      "nome_ue": "Puerto Rico",
+      "iso2": "PR",
+      "iso3": "PRI",
+      "is_group": false
+    },
+    "634": {
+      "nome": "Qatar",
+      "nome_ue": "Qatar",
+      "iso2": "QA",
+      "iso3": "QAT",
+      "is_group": false
+    },
+    "410": {
+      "nome": "Rep. of Korea",
+      "nome_ue": "Rep. of Korea",
+      "iso2": "KR",
+      "iso3": "KOR",
+      "is_group": false
+    },
+    "498": {
+      "nome": "Rep. of Moldova",
+      "nome_ue": "Rep. of Moldova",
+      "iso2": "MD",
+      "iso3": "MDA",
+      "is_group": false
+    },
+    "868": {
+      "nome": "Rep. of Vietnam (...1974)",
+      "nome_ue": "Rep. of Vietnam (...1974)",
+      "iso2": "VN",
+      "iso3": "VNM",
+      "is_group": false
+    },
+    "636": {
+      "nome": "Rest of America, nes",
+      "nome_ue": "Rest of America, nes",
+      "iso2": "",
+      "iso3": "A79",
+      "is_group": false
+    },
+    "638": {
+      "nome": "Réunion (Overseas France)",
+      "nome_ue": "Réunion (Overseas France)",
+      "iso2": "RE",
+      "iso3": "REU",
+      "is_group": false
+    },
+    "717": {
+      "nome": "Rhodesia Nyas (...1964)",
+      "nome_ue": "Rhodesia Nyas (...1964)",
+      "iso2": "",
+      "iso3": "_RN",
+      "is_group": false
+    },
+    "642": {
+      "nome": "Romania",
+      "nome_ue": "União Europeia",
+      "iso2": "RO",
+      "iso3": "ROU",
+      "is_group": false
+    },
+    "643": {
+      "nome": "Russian Federation",
+      "nome_ue": "Russian Federation",
+      "iso2": "RU",
+      "iso3": "RUS",
+      "is_group": false
+    },
+    "646": {
+      "nome": "Rwanda",
+      "nome_ue": "Rwanda",
+      "iso2": "RW",
+      "iso3": "RWA",
+      "is_group": false
+    },
+    "647": {
+      "nome": "Ryukyu Isd",
+      "nome_ue": "Ryukyu Isd",
+      "iso2": "",
+      "iso3": "_RI",
+      "is_group": false
+    },
+    "461": {
+      "nome": "Sabah (...1963)",
+      "nome_ue": "Sabah (...1963)",
+      "iso2": "",
+      "iso3": "_SH",
+      "is_group": false
+    },
+    "652": {
+      "nome": "Saint Barthélemy",
+      "nome_ue": "Saint Barthélemy",
+      "iso2": "BL",
+      "iso3": "BLM",
+      "is_group": false
+    },
+    "654": {
+      "nome": "Saint Helena",
+      "nome_ue": "Saint Helena",
+      "iso2": "SH",
+      "iso3": "SHN",
+      "is_group": false
+    },
+    "659": {
+      "nome": "Saint Kitts and Nevis",
+      "nome_ue": "Saint Kitts and Nevis",
+      "iso2": "KN",
+      "iso3": "KNA",
+      "is_group": false
+    },
+    "658": {
+      "nome": "Saint Kitts, Nevis and Anguilla (...1980)",
+      "nome_ue": "Saint Kitts, Nevis and Anguilla (...1980)",
+      "iso2": "KN",
+      "iso3": "KNA",
+      "is_group": false
+    },
+    "662": {
+      "nome": "Saint Lucia",
+      "nome_ue": "Saint Lucia",
+      "iso2": "LC",
+      "iso3": "LCA",
+      "is_group": false
+    },
+    "534": {
+      "nome": "Saint Maarten",
+      "nome_ue": "Saint Maarten",
+      "iso2": "SX",
+      "iso3": "SXM",
+      "is_group": false
+    },
+    "663": {
+      "nome": "Saint Martin (French part)",
+      "nome_ue": "Saint Martin (French part)",
+      "iso2": "MF",
+      "iso3": "MAF",
+      "is_group": false
+    },
+    "666": {
+      "nome": "Saint Pierre and Miquelon",
+      "nome_ue": "Saint Pierre and Miquelon",
+      "iso2": "PM",
+      "iso3": "SPM",
+      "is_group": false
+    },
+    "670": {
+      "nome": "Saint Vincent and the Grenadines",
+      "nome_ue": "Saint Vincent and the Grenadines",
+      "iso2": "VC",
+      "iso3": "VCT",
+      "is_group": false
+    },
+    "882": {
+      "nome": "Samoa",
+      "nome_ue": "Samoa",
+      "iso2": "WS",
+      "iso3": "WSM",
+      "is_group": false
+    },
+    "674": {
+      "nome": "San Marino",
+      "nome_ue": "San Marino",
+      "iso2": "SM",
+      "iso3": "SMR",
+      "is_group": false
+    },
+    "678": {
+      "nome": "Sao Tome and Principe",
+      "nome_ue": "Sao Tome and Principe",
+      "iso2": "ST",
+      "iso3": "STP",
+      "is_group": false
+    },
+    "457": {
+      "nome": "Sarawak",
+      "nome_ue": "Sarawak",
+      "iso2": "",
+      "iso3": "_SK",
+      "is_group": false
+    },
+    "682": {
+      "nome": "Saudi Arabia",
+      "nome_ue": "Saudi Arabia",
+      "iso2": "SA",
+      "iso3": "SAU",
+      "is_group": false
+    },
+    "686": {
+      "nome": "Senegal",
+      "nome_ue": "Senegal",
+      "iso2": "SN",
+      "iso3": "SEN",
+      "is_group": false
+    },
+    "688": {
+      "nome": "Serbia",
+      "nome_ue": "Serbia",
+      "iso2": "RS",
+      "iso3": "SRB",
+      "is_group": false
+    },
+    "891": {
+      "nome": "Serbia and Montenegro (...2005)",
+      "nome_ue": "Serbia and Montenegro (...2005)",
+      "iso2": "CS",
+      "iso3": "SCG",
+      "is_group": false
+    },
+    "690": {
+      "nome": "Seychelles",
+      "nome_ue": "Seychelles",
+      "iso2": "SC",
+      "iso3": "SYC",
+      "is_group": false
+    },
+    "694": {
+      "nome": "Sierra Leone",
+      "nome_ue": "Sierra Leone",
+      "iso2": "SL",
+      "iso3": "SLE",
+      "is_group": false
+    },
+    "698": {
+      "nome": "Sikkim, Protectorate of India (...1974)",
+      "nome_ue": "Sikkim, Protectorate of India (...1974)",
+      "iso2": "",
+      "iso3": "_SM",
+      "is_group": false
+    },
+    "702": {
+      "nome": "Singapore",
+      "nome_ue": "Singapore",
+      "iso2": "SG",
+      "iso3": "SGP",
+      "is_group": false
+    },
+    "703": {
+      "nome": "Slovakia",
+      "nome_ue": "União Europeia",
+      "iso2": "SK",
+      "iso3": "SVK",
+      "is_group": false
+    },
+    "705": {
+      "nome": "Slovenia",
+      "nome_ue": "União Europeia",
+      "iso2": "SI",
+      "iso3": "SVN",
+      "is_group": false
+    },
+    "090": {
+      "nome": "Solomon Isds",
+      "nome_ue": "Solomon Isds",
+      "iso2": "SB",
+      "iso3": "SLB",
+      "is_group": false
+    },
+    "706": {
+      "nome": "Somalia",
+      "nome_ue": "Somalia",
+      "iso2": "SO",
+      "iso3": "SOM",
+      "is_group": false
+    },
+    "710": {
+      "nome": "South Africa",
+      "nome_ue": "South Africa",
+      "iso2": "ZA",
+      "iso3": "ZAF",
+      "is_group": false
+    },
+    "239": {
+      "nome": "South Georgia and the South Sandwich Islands",
+      "nome_ue": "South Georgia and the South Sandwich Islands",
+      "iso2": "GS",
+      "iso3": "SGS",
+      "is_group": false
+    },
+    "728": {
+      "nome": "South Sudan",
+      "nome_ue": "South Sudan",
+      "iso2": "SS",
+      "iso3": "SSD",
+      "is_group": false
+    },
+    "711": {
+      "nome": "Southern African Customs Union (...1999)",
+      "nome_ue": "Southern African Customs Union (...1999)",
+      "iso2": "",
+      "iso3": "ZA1",
+      "is_group": false
+    },
+    "724": {
+      "nome": "Spain",
+      "nome_ue": "União Europeia",
+      "iso2": "ES",
+      "iso3": "ESP",
+      "is_group": false
+    },
+    "839": {
+      "nome": "Special Categories",
+      "nome_ue": "Special Categories",
+      "iso2": "",
+      "iso3": "XX",
+      "is_group": false
+    },
+    "144": {
+      "nome": "Sri Lanka",
+      "nome_ue": "Sri Lanka",
+      "iso2": "LK",
+      "iso3": "LKA",
+      "is_group": false
+    },
+    "275": {
+      "nome": "State of Palestine",
+      "nome_ue": "State of Palestine",
+      "iso2": "PS",
+      "iso3": "PSE",
+      "is_group": false
+    },
+    "729": {
+      "nome": "Sudan",
+      "nome_ue": "Sudan",
+      "iso2": "SD",
+      "iso3": "SDN",
+      "is_group": false
+    },
+    "736": {
+      "nome": "Sudan (...2011)",
+      "nome_ue": "Sudan (...2011)",
+      "iso2": "SD",
+      "iso3": "SDN",
+      "is_group": false
+    },
+    "740": {
+      "nome": "Suriname",
+      "nome_ue": "Suriname",
+      "iso2": "SR",
+      "iso3": "SUR",
+      "is_group": false
+    },
+    "744": {
+      "nome": "Svalbard and Jan Mayen Islands",
+      "nome_ue": "Svalbard and Jan Mayen Islands",
+      "iso2": "SJ",
+      "iso3": "SJM",
+      "is_group": false
+    },
+    "752": {
+      "nome": "Sweden",
+      "nome_ue": "União Europeia",
+      "iso2": "SE",
+      "iso3": "SWE",
+      "is_group": false
+    },
+    "756": {
+      "nome": "Switzerland",
+      "nome_ue": "Switzerland",
+      "iso2": "CH",
+      "iso3": "CHE",
+      "is_group": false
+    },
+    "757": {
+      "nome": "Switzerland",
+      "nome_ue": "Switzerland",
+      "iso2": "CH",
+      "iso3": "CHE",
+      "is_group": false
+    },
+    "760": {
+      "nome": "Syria",
+      "nome_ue": "Syria",
+      "iso2": "SY",
+      "iso3": "SYR",
+      "is_group": false
+    },
+    "158": {
+      "nome": "Taiwan, Province of China",
+      "nome_ue": "Taiwan, Province of China",
+      "iso2": "TW",
+      "iso3": "TWN",
+      "is_group": false
+    },
+    "762": {
+      "nome": "Tajikistan",
+      "nome_ue": "Tajikistan",
+      "iso2": "TJ",
+      "iso3": "TJK",
+      "is_group": false
+    },
+    "835": {
+      "nome": "Tanganyika (...1964)",
+      "nome_ue": "Tanganyika (...1964)",
+      "iso2": "",
+      "iso3": "_TK",
+      "is_group": false
+    },
+    "764": {
+      "nome": "Thailand",
+      "nome_ue": "Thailand",
+      "iso2": "TH",
+      "iso3": "THA",
+      "is_group": false
+    },
+    "626": {
+      "nome": "Timor-Leste",
+      "nome_ue": "Timor-Leste",
+      "iso2": "TL",
+      "iso3": "TLS",
+      "is_group": false
+    },
+    "768": {
+      "nome": "Togo",
+      "nome_ue": "Togo",
+      "iso2": "TG",
+      "iso3": "TGO",
+      "is_group": false
+    },
+    "772": {
+      "nome": "Tokelau",
+      "nome_ue": "Tokelau",
+      "iso2": "TK",
+      "iso3": "TKL",
+      "is_group": false
+    },
+    "776": {
+      "nome": "Tonga",
+      "nome_ue": "Tonga",
+      "iso2": "TO",
+      "iso3": "TON",
+      "is_group": false
+    },
+    "780": {
+      "nome": "Trinidad and Tobago",
+      "nome_ue": "Trinidad and Tobago",
+      "iso2": "TT",
+      "iso3": "TTO",
+      "is_group": false
+    },
+    "788": {
+      "nome": "Tunisia",
+      "nome_ue": "Tunisia",
+      "iso2": "TN",
+      "iso3": "TUN",
+      "is_group": false
+    },
+    "792": {
+      "nome": "Türkiye",
+      "nome_ue": "Türkiye",
+      "iso2": "TR",
+      "iso3": "TUR",
+      "is_group": false
+    },
+    "795": {
+      "nome": "Turkmenistan",
+      "nome_ue": "Turkmenistan",
+      "iso2": "TM",
+      "iso3": "TKM",
+      "is_group": false
+    },
+    "796": {
+      "nome": "Turks and Caicos Isds",
+      "nome_ue": "Turks and Caicos Isds",
+      "iso2": "TC",
+      "iso3": "TCA",
+      "is_group": false
+    },
+    "798": {
+      "nome": "Tuvalu",
+      "nome_ue": "Tuvalu",
+      "iso2": "TV",
+      "iso3": "TUV",
+      "is_group": false
+    },
+    "800": {
+      "nome": "Uganda",
+      "nome_ue": "Uganda",
+      "iso2": "UG",
+      "iso3": "UGA",
+      "is_group": false
+    },
+    "804": {
+      "nome": "Ukraine",
+      "nome_ue": "Ukraine",
+      "iso2": "UA",
+      "iso3": "UKR",
+      "is_group": false
+    },
+    "784": {
+      "nome": "United Arab Emirates",
+      "nome_ue": "United Arab Emirates",
+      "iso2": "AE",
+      "iso3": "ARE",
+      "is_group": false
+    },
+    "826": {
+      "nome": "United Kingdom",
+      "nome_ue": "United Kingdom",
+      "iso2": "GB",
+      "iso3": "GBR",
+      "is_group": false
+    },
+    "834": {
+      "nome": "United Rep. of Tanzania",
+      "nome_ue": "United Rep. of Tanzania",
+      "iso2": "TZ",
+      "iso3": "TZA",
+      "is_group": false
+    },
+    "581": {
+      "nome": "United States Minor Outlying Islands",
+      "nome_ue": "United States Minor Outlying Islands",
+      "iso2": "UM",
+      "iso3": "UMI",
+      "is_group": false
+    },
+    "840": {
+      "nome": "United States of America",
+      "nome_ue": "United States of America",
+      "iso2": "US",
+      "iso3": "USA",
+      "is_group": false
+    },
+    "858": {
+      "nome": "Uruguay",
+      "nome_ue": "Uruguay",
+      "iso2": "UY",
+      "iso3": "URY",
+      "is_group": false
+    },
+    "849": {
+      "nome": "US Misc. Pacific Isds",
+      "nome_ue": "US Misc. Pacific Isds",
+      "iso2": "PU",
+      "iso3": "PUS",
+      "is_group": false
+    },
+    "850": {
+      "nome": "US Virgin Isds (...1980)",
+      "nome_ue": "US Virgin Isds (...1980)",
+      "iso2": "VI",
+      "iso3": "VIR",
+      "is_group": false
+    },
+    "842": {
+      "nome": "USA",
+      "nome_ue": "USA",
+      "iso2": "US",
+      "iso3": "USA",
+      "is_group": false
+    },
+    "841": {
+      "nome": "USA and Puerto Rico (...1980)",
+      "nome_ue": "USA and Puerto Rico (...1980)",
+      "iso2": "US",
+      "iso3": "USA",
+      "is_group": false
+    },
+    "810": {
+      "nome": "USSR (...1990)",
+      "nome_ue": "USSR (...1990)",
+      "iso2": "SU",
+      "iso3": "SUN",
+      "is_group": false
+    },
+    "860": {
+      "nome": "Uzbekistan",
+      "nome_ue": "Uzbekistan",
+      "iso2": "UZ",
+      "iso3": "UZB",
+      "is_group": false
+    },
+    "548": {
+      "nome": "Vanuatu",
+      "nome_ue": "Vanuatu",
+      "iso2": "VU",
+      "iso3": "VUT",
+      "is_group": false
+    },
+    "862": {
+      "nome": "Venezuela",
+      "nome_ue": "Venezuela",
+      "iso2": "VE",
+      "iso3": "VEN",
+      "is_group": false
+    },
+    "704": {
+      "nome": "Viet Nam",
+      "nome_ue": "Viet Nam",
+      "iso2": "VN",
+      "iso3": "VNM",
+      "is_group": false
+    },
+    "872": {
+      "nome": "Wake Island",
+      "nome_ue": "Wake Island",
+      "iso2": "",
+      "iso3": "_WI",
+      "is_group": false
+    },
+    "876": {
+      "nome": "Wallis and Futuna Isds",
+      "nome_ue": "Wallis and Futuna Isds",
+      "iso2": "WF",
+      "iso3": "WLF",
+      "is_group": false
+    },
+    "879": {
+      "nome": "Western Asia, nes",
+      "nome_ue": "Western Asia, nes",
+      "iso2": "",
+      "iso3": "F97",
+      "is_group": false
+    },
+    "732": {
+      "nome": "Western Sahara",
+      "nome_ue": "Western Sahara",
+      "iso2": "EH",
+      "iso3": "ESH",
+      "is_group": false
+    },
+    "000": {
+      "nome": "World",
+      "nome_ue": "World",
+      "iso2": "",
+      "iso3": "W00",
+      "is_group": true
+    },
+    "887": {
+      "nome": "Yemen",
+      "nome_ue": "Yemen",
+      "iso2": "YE",
+      "iso3": "YEM",
+      "is_group": false
+    },
+    "890": {
+      "nome": "Yugoslavia (...1991)",
+      "nome_ue": "Yugoslavia (...1991)",
+      "iso2": "YU",
+      "iso3": "YUG",
+      "is_group": false
+    },
+    "894": {
+      "nome": "Zambia",
+      "nome_ue": "Zambia",
+      "iso2": "ZM",
+      "iso3": "ZMB",
+      "is_group": false
+    },
+    "836": {
+      "nome": "Zanzibar and Pemba Isd (...1964)",
+      "nome_ue": "Zanzibar and Pemba Isd (...1964)",
+      "iso2": "",
+      "iso3": "_ZP",
+      "is_group": false
+    },
+    "716": {
+      "nome": "Zimbabwe",
+      "nome_ue": "Zimbabwe",
+      "iso2": "ZW",
+      "iso3": "ZWE",
+      "is_group": false
+    }
+  }
+}
