@@ -284,13 +284,28 @@ function exportCSV() {
   a.click();
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
   lucide.createIcons();
   document.getElementById('sql-preview').textContent = SQL_REFERENCE;
-  computeMetrics();
-  populatePartnerFilters();
-  renderVisaoGeral();
-  renderPartnersTable();
+
+  try {
+    // Mostra feedback rápido enquanto lê o Parquet
+    document.getElementById('kpi-world-total').textContent = 'Carregando...';
+    await loadParquetData();
+
+    computeMetrics();
+    populatePartnerFilters();
+    renderVisaoGeral();
+    renderPartnersTable();
+  } catch (err) {
+    console.error('Erro ao carregar base Parquet:', err);
+    document.getElementById('kpi-world-total').textContent = 'Erro ao ler Parquet';
+    alert(
+      'Erro ao carregar data/fato_comercio_sh6.parquet.\n\n' +
+      '1. Confirme se você já rodou o script Python e o arquivo existe em data/.\n' +
+      '2. Abra o site via servidor local (Live Server ou python -m http.server), não por duplo clique.'
+    );
+  }
 });
 
 window.addEventListener('resize', resizeChart);
