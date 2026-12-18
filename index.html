@@ -12,7 +12,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
-  
+
   <!-- Configuração de Tema Tailwind + CSS Próprio -->
   <script>
     tailwind.config = {
@@ -286,15 +286,23 @@
       </div>
 
       <!-- GRÁFICO DE QUADRANTES -->
-      <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[600px]">
-        <div class="lg:col-span-7 p-4 flex flex-col">
-          <div id="quadrant-chart" class="w-full flex-1 min-h-[480px]"></div>
+      <!-- VISÃO POR PAÍS (geral ou filtrada por SH6) -->
+      <div id="quadrant-section" class="flex-1 flex flex-col min-h-[640px]">
+        <div class="px-6 pt-5 pb-3 border-b border-slate-100">
+          <h3 id="country-view-title" class="text-base font-extrabold text-slate-900">Visão por País (todos os SH6)</h3>
+          <div id="sh6-filter-bar" class="flex flex-wrap items-center gap-3 mt-2"></div>
         </div>
-        <div class="lg:col-span-5 border-l border-slate-200 p-6 bg-white flex flex-col justify-between">
-          <div id="detail-panel"></div>
-          <button onclick="goToConcorrentesFromSelected()" class="mt-6 w-full bg-cniRoyal hover:bg-cniBlue text-white font-semibold text-sm py-3 rounded-xl transition flex items-center justify-center gap-2">
-            Ver concorrentes (Partners) deste recorte <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-7 p-4 flex flex-col">
+            <div id="quadrant-chart" class="w-full flex-1 min-h-[480px]"></div>
+          </div>
+          <div class="lg:col-span-5 border-l border-slate-200 p-6 bg-white flex flex-col gap-6 max-h-[720px] overflow-y-auto">
+            <div id="detail-panel"></div>
+            <div id="country-ranking"></div>
+            <button onclick="goToConcorrentesFromSelected()" class="w-full bg-cniRoyal hover:bg-cniBlue text-white font-semibold text-sm py-3 rounded-xl transition flex items-center justify-center gap-2 shrink-0">
+              Ver concorrentes (Partners) deste recorte <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
       </div>
     </section>

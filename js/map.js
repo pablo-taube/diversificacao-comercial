@@ -1,4 +1,5 @@
 let mapChartInstance = null;
+let lastCountryData = null;
 
 const MAP_COLORS = {
   'Abertura': '#009E73',
@@ -89,6 +90,7 @@ function groupItemsByCountry(items) {
 function renderCountryDetail(countryData) {
   const container = document.getElementById('country-map-detail');
   if (!container || !countryData) return;
+  lastCountryData = countryData;
 
   const order = ['Abertura', 'Manutenção', 'Consolidação', 'Recuperação'];
   const grouped = order.map(cat => ({
@@ -109,6 +111,7 @@ function renderCountryDetail(countryData) {
           return `<span class="px-2 py-0.5 rounded-full text-white font-semibold" style="background:${MAP_COLORS[cat]}">${cat}: ${n}</span>`;
         }).join('')}
       </div>
+      <p class="text-[11px] text-slate-400 mt-2">Clique em um SH6 para ver quais países o importaram.</p>
     </div>
 
     <div class="space-y-4">
@@ -132,8 +135,9 @@ function renderCountryDetail(countryData) {
               </thead>
               <tbody class="divide-y divide-slate-100">
                 ${g.list.map(item => `
-                  <tr class="hover:bg-slate-50">
-                    <td class="px-2 py-1.5 font-mono font-semibold text-slate-800">${item.CD_CMD}</td>
+                  <tr class="cursor-pointer ${selectedSH6 === item.CD_CMD ? 'bg-cniSoft' : 'hover:bg-slate-50'}"
+                      onclick="selectSH6('${item.CD_CMD}')" title="Ver países que importaram o SH6 ${item.CD_CMD}">
+                    <td class="px-2 py-1.5 font-mono font-semibold ${selectedSH6 === item.CD_CMD ? 'text-cniRoyal' : 'text-slate-800'}">${item.CD_CMD}</td>
                     <td class="px-2 py-1.5 text-right tabular-nums">${fmtUSD(item.mundo2020)}</td>
                     <td class="px-2 py-1.5 text-right tabular-nums">${fmtUSD(item.mundo2025)}</td>
                     <td class="px-2 py-1.5 text-right tabular-nums">${fmtPct(item.part2020)}</td>
