@@ -117,7 +117,7 @@ function renderDetailPanel(d) {
   document.getElementById('detail-panel').innerHTML = `
     <div>
       <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">CD_CMD ${d.CD_CMD}</div>
-      <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">Importador: Código ${d.CD_REPORTER}</h3>
+      <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">${getReporterName(d.CD_REPORTER)} (${d.CD_REPORTER})</h3>
       <span class="inline-block mt-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${d.strategy}</span>
 
       <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-6 mb-2">Market Share do Brasil · 2020–2025</div>
@@ -141,7 +141,7 @@ function renderDetailPanel(d) {
           <div class="text-lg font-extrabold ${isPosM ? 'text-emerald-600' : 'text-rose-600'} mt-1">${fmtPct(d.crescMundo, true)}</div>
         </div>
         <div class="border border-slate-200 rounded-xl p-3">
-          <div class="text-[11px] text-slate-500">Fornec. Brasil (076)</div>
+          <div class="text-[11px] text-slate-500">Fornec. ${getPartnerName(PARAMS.BRASIL_CODE)} (${PARAMS.BRASIL_CODE})</div>
           <div class="text-lg font-extrabold ${isPosBr ? 'text-emerald-600' : 'text-rose-600'} mt-1">${fmtPct(d.crescBr, true)}</div>
         </div>
       </div>
@@ -158,11 +158,13 @@ function renderDetailPanel(d) {
 function populatePartnerFilters() {
   const repSelect = document.getElementById('filter-reporter');
   const cmdSelect = document.getElementById('filter-cmd');
-  const reps = [...new Set(rawData.map(d => d.CD_REPORTER))].sort();
+  const reps = [...new Set(rawData.map(d => d.CD_REPORTER))].sort((a, b) =>
+    getReporterName(a).localeCompare(getReporterName(b), 'pt-BR')
+  );
   const cmds = [...new Set(rawData.map(d => String(d.CD_CMD).padStart(6, '0')))].sort();
 
   repSelect.innerHTML = '<option value="ALL">Todos os CD_REPORTER</option>' +
-    reps.map(r => `<option value="${r}">Código ${r}</option>`).join('');
+    reps.map(r => `<option value="${r}">${getReporterName(r)} (${r})</option>`).join('');
   cmdSelect.innerHTML = '<option value="ALL">Todos os CD_CMD (SH6)</option>' +
     cmds.map(c => `<option value="${c}">SH6 ${c}</option>`).join('');
 }
@@ -199,7 +201,7 @@ function renderPartnersTable() {
     return `
       <tr class="${isBR ? 'bg-emerald-50/70 font-semibold' : 'hover:bg-slate-50'}">
         <td class="px-5 py-3">
-          ${r.partner} ${isBR ? '<span class="ml-2 text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded uppercase">Brasil</span>' : ''}
+          ${getPartnerName(r.partner)} (${r.partner}) ${isBR ? '<span class="ml-2 text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded uppercase">Brasil</span>' : ''}
         </td>
         <td class="px-5 py-3 text-right tabular-nums">${fmtUSD(r.v2020)}</td>
         <td class="px-5 py-3 text-right tabular-nums">${fmtUSD(r.v2025)}</td>
@@ -257,7 +259,11 @@ function setValueField(field) {
 function goToConcorrentesFromSelected() {
   if (selectedItem) {
     document.getElementById('filter-reporter').value = selectedItem.CD_REPORTER;
-    document.getElementById('filter-cmd').value = selectedItem.CD_CMD;
+    if (selectedItem.CD_CMD && selectedItem.CD_CMD !== 'Todos SH6') {
+      document.getElementById('filter-cmd').value = selectedItem.CD_CMD;
+    } else {
+      document.getElementById('filter-cmd').value = 'ALL';
+    }
   }
   switchTab('concorrentes');
 }
@@ -273,9 +279,9 @@ function toggleSidebar() {
 }
 
 function exportCSV() {
-  const header = ['CD_REPORTER', 'CD_CMD', 'MUNDO_2020', 'MUNDO_2025', 'BRASIL_2020', 'BRASIL_2025', 'ESTRATEGIA'];
+  const header = ['CD_REPORTER', 'REPORTER_NOME', 'CD_CMD', 'MUNDO_2020', 'MUNDO_2025', 'BRASIL_2020', 'BRASIL_2025', 'ESTRATEGIA'];
   const lines = aggregatedItems.map(d =>
-    [d.CD_REPORTER, `="${d.CD_CMD}"`, d.mundo2020, d.mundo2025, d.br2020, d.br2025, d.strategy].join(';')
+    [d.CD_REPORTER, getReporterName(d.CD_REPORTER), `="${d.CD_CMD}"`, d.mundo2020, d.mundo2025, d.br2020, d.br2025, d.strategy].join(';')
   );
   const blob = new Blob([[header.join(';'), ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
@@ -289,7 +295,6 @@ window.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('sql-preview').textContent = SQL_REFERENCE;
 
   try {
-    // Mostra feedback rápido enquanto lê o Parquet
     document.getElementById('kpi-world-total').textContent = 'Carregando...';
     await loadParquetData();
 
