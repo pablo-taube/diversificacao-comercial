@@ -7,17 +7,51 @@ const PARAMS = {
   LIM_REL: -0.05     // -5,0%
 };
 
-// Paleta de cores das classificações (alto contraste para fundo claro)
+// Ordem de exibição das classificações (legendas, cards, listas)
+const STRATEGY_ORDER = ['Abertura', 'Consolidação', 'Manutenção', 'Recuperação'];
+
+// Paleta ÚNICA usada em mapa de pizzas, mapa por país, legendas, cards e tabelas
 const STRATEGY_COLORS = {
-  'Abertura':     '#009E73', // Verde Esmeralda
-  'Consolidação': '#003B73', // Azul Marinho Profundo
-  'Manutenção':   '#0072B2', // Azul Ciano / Médio
-  'Recuperação':  '#D55E00'  // Laranja Âmbar
+  'Abertura':     '#009E73', // verde
+  'Consolidação': '#F59E0B', // âmbar
+  'Manutenção':   '#003B73', // azul-marinho
+  'Recuperação':  '#B91C1C'  // vermelho
+};
+const MAP_COLORS = STRATEGY_COLORS; // alias de compatibilidade
+
+// Classes Tailwind por classificação (texto sempre com contraste suficiente)
+const STRATEGY_STYLES = {
+  'Abertura':     { border: 'border-emerald-200', dot: 'bg-[#009E73]', text: 'text-emerald-700', badge: 'bg-emerald-50 text-emerald-700', bar: 'bg-[#009E73]' },
+  'Consolidação': { border: 'border-amber-200',   dot: 'bg-[#F59E0B]', text: 'text-amber-700',   badge: 'bg-amber-50 text-amber-700',     bar: 'bg-[#F59E0B]' },
+  'Manutenção':   { border: 'border-blue-200',    dot: 'bg-[#003B73]', text: 'text-[#003B73]',   badge: 'bg-blue-50 text-[#003B73]',      bar: 'bg-[#003B73]' },
+  'Recuperação':  { border: 'border-red-200',     dot: 'bg-[#B91C1C]', text: 'text-red-700',     badge: 'bg-red-50 text-red-700',         bar: 'bg-[#B91C1C]' }
 };
 
-const STRATEGY_STYLES = {
-  'Consolidação': { border: 'border-sky-200',     dot: 'bg-[#003B73]', text: 'text-[#003B73]', badge: 'bg-sky-50 text-[#003B73]',     desc: 'Participação < 10%, sem perda relevante' },
-  'Manutenção':   { border: 'border-blue-200',    dot: 'bg-[#0072B2]', text: 'text-[#0072B2]', badge: 'bg-blue-50 text-[#0072B2]',    desc: 'Participação ≥ 10%, posição sustentada' },
-  'Recuperação':  { border: 'border-orange-200',  dot: 'bg-[#D55E00]', text: 'text-[#D55E00]', badge: 'bg-orange-50 text-[#D55E00]',  desc: 'Recuo relativo de participação superior a 5%' },
-  'Abertura':     { border: 'border-emerald-200', dot: 'bg-[#009E73]', text: 'text-[#009E73]', badge: 'bg-emerald-50 text-[#009E73]', desc: 'Presença brasileira inferior a 0,05%' },
+// Descrições geradas a partir de PARAMS: nunca ficam desatualizadas em relação à regra
+const _pct = (v, d = 2) => (v * 100).toFixed(d).replace('.', ',') + '%';
+function strategyDesc(cat) {
+  switch (cat) {
+    case 'Abertura':     return `Presença brasileira abaixo de ${_pct(PARAMS.PART_ZERO)} em 2020 e em 2025`;
+    case 'Consolidação': return `Participação abaixo de ${_pct(PARAMS.PART_ALTA, 0)}, sem perda relevante`;
+    case 'Manutenção':   return `Participação de ${_pct(PARAMS.PART_ALTA, 0)} ou mais, sem perda relevante`;
+    case 'Recuperação':  return `Queda de ${String(PARAMS.MAT_PP).replace('.', ',')} p.p. ou mais e recuo relativo de ${_pct(-PARAMS.LIM_REL, 0)} ou mais`;
+    default: return '';
+  }
+}
+
+// Códigos UN Comtrade que diferem do ISO numérico usado pelo mapa (world-atlas)
+const COMTRADE_TO_ISO = {
+  '842': '840', // EUA
+  '841': '840', // EUA + Porto Rico (histórico)
+  '251': '250', // França
+  '381': '380', // Itália
+  '579': '578', // Noruega
+  '757': '756', // Suíça
+  '699': '356', // Índia
+  '490': '158'  // "Other Asia, nes" (Taiwan)
 };
+
+function toAtlasId(code) {
+  const c = String(code).padStart(3, '0');
+  return COMTRADE_TO_ISO[c] || c;
+}

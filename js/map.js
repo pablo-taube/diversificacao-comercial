@@ -1,16 +1,13 @@
+// =====================================================================
+// Mapa-múndi com uma "pizza" por país: proporção de SH6 por classificação
+// =====================================================================
 let mapChartInstance = null;
 let lastCountryData = null;
 
-const MAP_COLORS = {
-  'Abertura': '#009E73',
-  'Consolidação': '#F59E0B',
-  'Manutenção': '#003B73',
-  'Recuperação': '#991B1B'
-};
-
-// Coordenadas (lon, lat) dos principais códigos UN Comtrade / ISO-3 numéricos
+// Posições ajustadas à mão (chave = ISO numérico). Países fora desta lista usam o
+// centro do maior polígono, calculado automaticamente em chart.js (ATLAS_CENTROIDS).
 const COUNTRY_COORDS = {
-  '842': [-98.5, 39.8],   // Estados Unidos
+  '840': [-98.5, 39.8],   // Estados Unidos
   '156': [104.2, 35.9],   // China
   '356': [78.9, 20.6],    // Índia
   '392': [138.2, 36.2],   // Japão
@@ -57,12 +54,10 @@ const COUNTRY_COORDS = {
   '352': [-19.0, 65.0]    // Islândia
 };
 
-// Aliases: códigos do UN Comtrade que diferem do ISO numérico
-COUNTRY_COORDS['251'] = COUNTRY_COORDS['250']; // França
-COUNTRY_COORDS['381'] = COUNTRY_COORDS['380']; // Itália
-COUNTRY_COORDS['579'] = COUNTRY_COORDS['578']; // Noruega
-COUNTRY_COORDS['757'] = COUNTRY_COORDS['756']; // Suíça
-COUNTRY_COORDS['699'] = COUNTRY_COORDS['356']; // Índia
+function pieCenter(code) {
+  const id = toAtlasId(code);
+  return COUNTRY_COORDS[id] || ATLAS_CENTROIDS[id] || null;
+}
 
 // Agrupa aggregatedItems por CD_REPORTER
 function groupItemsByCountry(items) {
@@ -73,6 +68,7 @@ function groupItemsByCountry(items) {
       byCountry.set(code, {
         code,
         name: getReporterName(d.CD_REPORTER),
+        isGroup: d.isGroup,
         total2025: 0,
         counts: { 'Abertura': 0, 'Consolidação': 0, 'Manutenção': 0, 'Recuperação': 0 },
         items: []
@@ -86,14 +82,13 @@ function groupItemsByCountry(items) {
   return Array.from(byCountry.values());
 }
 
-// Renderiza o painel lateral com a lista de SH6 do país clicado
+// Painel lateral com a lista de SH6 do país clicado
 function renderCountryDetail(countryData) {
   const container = document.getElementById('country-map-detail');
   if (!container || !countryData) return;
   lastCountryData = countryData;
 
-  const order = ['Abertura', 'Manutenção', 'Consolidação', 'Recuperação'];
-  const grouped = order.map(cat => ({
+  const grouped = STRATEGY_ORDER.map(cat => ({
     cat,
     list: countryData.items
       .filter(i => i.strategy === cat)
@@ -101,50 +96,52 @@ function renderCountryDetail(countryData) {
   })).filter(g => g.list.length > 0);
 
   container.innerHTML = `
-    <div class="mb-4 pb-3 border-b border-slate-200">
-      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">CD_REPORTER ${countryData.code}</div>
-      <h4 class="text-lg font-extrabold text-slate-900">${countryData.name}</h4>
-      <div class="flex flex-wrap gap-2 mt-2 text-[11px]">
-        ${order.map(cat => {
+    <div class="mb-4 pb-4 border-b border-slate-100">
+      <div class="eyebrow">CD_REPORTER ${countryData.code}</div>
+      <h4 class="text-lg font-extrabold text-slate-900 leading-tight">${escapeHtml(countryData.name)}${countryData.isGroup ? ' <span class="tag">bloco</span>' : ''}</h4>
+      <div class="text-xs text-slate-500 mt-0.5">${countryData.items.length} SH6 · importações de ${fmtUSD(countryData.total2025)} em 2025</div>
+      <div class="flex flex-wrap gap-1.5 mt-2.5">
+        ${STRATEGY_ORDER.map(cat => {
           const n = countryData.counts[cat] || 0;
           if (!n) return '';
-          return `<span class="px-2 py-0.5 rounded-full text-white font-semibold" style="background:${MAP_COLORS[cat]}">${cat}: ${n}</span>`;
+          return `<span class="px-2 py-0.5 rounded-full text-white text-[11px] font-semibold" style="background:${STRATEGY_COLORS[cat]}">${cat}: ${n}</span>`;
         }).join('')}
       </div>
+      <button onclick="openCountryPage('${countryData.code}', selectedSH6)" class="btn btn-outline mt-3 w-full">
+        Abrir detalhamento de ${escapeHtml(countryData.name)} <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+      </button>
       <p class="text-[11px] text-slate-400 mt-2">Clique em um SH6 para ver quais países o importaram.</p>
     </div>
 
-    <div class="space-y-4">
+    <div class="space-y-5">
       ${grouped.map(g => `
         <div>
-          <div class="flex items-center gap-2 text-xs font-bold mb-1.5" style="color:${MAP_COLORS[g.cat]}">
-            <span class="w-2 h-2 rounded-full" style="background:${MAP_COLORS[g.cat]}"></span>
-            ${g.cat} (${g.list.length} SH6)
+          <div class="flex items-center gap-2 text-xs font-bold mb-1.5" style="color:${STRATEGY_COLORS[g.cat]}">
+            <span class="dot" style="background:${STRATEGY_COLORS[g.cat]}; margin:0"></span>
+            ${g.cat} <span class="text-slate-400 font-semibold">(${g.list.length} SH6)</span>
           </div>
           <div class="overflow-x-auto border border-slate-200 rounded-lg">
-            <table class="w-full text-[11px] text-left">
-              <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+            <table class="data-table compact">
+              <thead>
                 <tr>
-                  <th class="px-2 py-1.5 font-semibold">SH6</th>
-                  <th class="px-2 py-1.5 font-semibold text-right">Imp. 2020</th>
-                  <th class="px-2 py-1.5 font-semibold text-right">Imp. 2025</th>
-                  <th class="px-2 py-1.5 font-semibold text-right">Sh. 2020</th>
-                  <th class="px-2 py-1.5 font-semibold text-right">Sh. 2025</th>
-                  <th class="px-2 py-1.5 font-semibold text-right">Cresc. Merc.</th>
+                  <th>SH6</th>
+                  <th class="num" title="Importações totais do país em 2020">Imp. 2020</th>
+                  <th class="num" title="Importações totais do país em 2025">Imp. 2025</th>
+                  <th class="num" title="Participação do Brasil em 2020">BR 2020</th>
+                  <th class="num" title="Participação do Brasil em 2025">BR 2025</th>
+                  <th class="num" title="Crescimento do mercado, 2020 → 2025">Cresc.</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-100">
+              <tbody>
                 ${g.list.map(item => `
-                  <tr class="cursor-pointer ${selectedSH6 === item.CD_CMD ? 'bg-cniSoft' : 'hover:bg-slate-50'}"
+                  <tr class="row-click ${selectedSH6 === item.CD_CMD ? 'row-selected' : ''}"
                       onclick="selectSH6('${item.CD_CMD}')" title="Ver países que importaram o SH6 ${item.CD_CMD}">
-                    <td class="px-2 py-1.5 font-mono font-semibold ${selectedSH6 === item.CD_CMD ? 'text-cniRoyal' : 'text-slate-800'}">${item.CD_CMD}</td>
-                    <td class="px-2 py-1.5 text-right tabular-nums">${fmtUSD(item.mundo2020)}</td>
-                    <td class="px-2 py-1.5 text-right tabular-nums">${fmtUSD(item.mundo2025)}</td>
-                    <td class="px-2 py-1.5 text-right tabular-nums">${fmtPct(item.part2020)}</td>
-                    <td class="px-2 py-1.5 text-right tabular-nums">${fmtPct(item.part2025)}</td>
-                    <td class="px-2 py-1.5 text-right tabular-nums font-semibold ${item.crescMundo >= 0 ? 'text-emerald-600' : 'text-rose-600'}">
-                      ${fmtPct(item.crescMundo, true)}
-                    </td>
+                    <td class="font-mono font-semibold ${selectedSH6 === item.CD_CMD ? 'text-cniRoyal' : 'text-slate-800'}">${item.CD_CMD}</td>
+                    <td class="num">${fmtUSD(item.mundo2020)}</td>
+                    <td class="num">${fmtUSD(item.mundo2025)}</td>
+                    <td class="num">${fmtPct(item.part2020)}</td>
+                    <td class="num">${fmtPct(item.part2025)}</td>
+                    <td class="num font-semibold ${trendClass(item.crescMundo)}">${fmtPct(item.crescMundo, true)}</td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -154,6 +151,7 @@ function renderCountryDetail(countryData) {
       `).join('')}
     </div>
   `;
+  if (window.lucide) lucide.createIcons();
 }
 
 // Renderiza o mapa mundial com gráficos de pizza
@@ -164,69 +162,103 @@ async function renderWorldPieMap(items) {
   try {
     await ensureWorldMapRegistered(); // definido em chart.js
   } catch (err) {
-    console.error(err);
-    el.innerHTML = '<div style="padding:24px;color:#991B1B;font-size:13px">Não foi possível carregar o mapa-múndi (world-atlas). Verifique a conexão.</div>';
+    showMapError(el, err);
     return;
   }
 
   if (!mapChartInstance) {
+    el.innerHTML = '';
     mapChartInstance = echarts.init(el);
     mapChartInstance.on('click', (params) => {
-      if (params.data && params.data._countryData) {
-        renderCountryDetail(params.data._countryData);
-      }
+      let country = null;
+      if (params.componentType === 'series' && params.data) country = params.data._countryData;
+      else if (params.componentType === 'geo') country = mapChartInstance.__byAtlas && mapChartInstance.__byAtlas[params.name];
+      if (country) renderCountryDetail(country);
     });
   }
 
-  const countries = groupItemsByCountry(items);
-  const maxTotal = Math.max(...countries.map(c => c.total2025), 1);
+  // Blocos (ex.: União Europeia) não têm geometria e distorceriam a escala das pizzas
+  const countries = groupItemsByCountry(items).filter(c => !c.isGroup);
+  const byAtlas = {};
+  countries.forEach(c => { byAtlas[toAtlasId(c.code)] = c; });
+  mapChartInstance.__byAtlas = byAtlas;
 
-  const pieSeries = countries
-    .filter(c => COUNTRY_COORDS[c.code])
+  // Mantém o painel lateral coerente com os números atuais (ex.: ao trocar CIF/FOB)
+  if (lastCountryData) {
+    const fresh = countries.find(c => c.code === lastCountryData.code);
+    if (fresh) renderCountryDetail(fresh);
+  }
+
+  const drawable = countries.filter(c => pieCenter(c.code));
+  const maxTotal = Math.max(...drawable.map(c => c.total2025), 1);
+
+  // Maiores primeiro: as pizzas pequenas ficam por cima e continuam clicáveis
+  const pieSeries = [...drawable]
+    .sort((a, b) => b.total2025 - a.total2025)
     .map(c => {
       const ratio = Math.sqrt(c.total2025 / maxTotal);
-      const radius = Math.max(8, Math.min(26, 8 + ratio * 18));
+      const radius = Math.max(5, Math.min(18, 5 + ratio * 13));
       return {
         name: c.name,
         type: 'pie',
         coordinateSystem: 'geo',
-        center: COUNTRY_COORDS[c.code],
+        center: pieCenter(c.code),
         radius: radius,
         label: { show: false },
         labelLine: { show: false },
         itemStyle: { borderColor: '#ffffff', borderWidth: 1 },
+        emphasis: { scaleSize: 3 },
         tooltip: {
           trigger: 'item',
+          confine: true,
           formatter: (p) => `
             <div style="font-size:12px">
-              <strong>${c.name}</strong><br/>
+              <strong>${escapeHtml(c.name)}</strong><br/>
               ${p.name}: <strong>${p.value} SH6</strong> (${p.percent}%)<br/>
               <span style="color:#64748b">Imp. 2025: ${fmtUSD(c.total2025)}</span>
             </div>`
         },
-        data: Object.entries(c.counts)
-          .filter(([, count]) => count > 0)
-          .map(([cat, count]) => ({
+        data: STRATEGY_ORDER
+          .filter(cat => c.counts[cat] > 0)
+          .map(cat => ({
             name: cat,
-            value: count,
-            itemStyle: { color: MAP_COLORS[cat] },
+            value: c.counts[cat],
+            itemStyle: { color: STRATEGY_COLORS[cat] },
             _countryData: c
           }))
       };
     });
 
   mapChartInstance.setOption({
-    backgroundColor: '#e2e8f0',
-    tooltip: { trigger: 'item' },
+    backgroundColor: '#EEF3F9',
+    tooltip: {
+      trigger: 'item',
+      confine: true,
+      formatter: (p) => {
+        if (p.componentType !== 'geo') return '';
+        const c = byAtlas[p.name];
+        const nome = escapeHtml(ATLAS_NAMES[p.name] || p.name);
+        if (!c) return `<strong>${nome}</strong><br/><span style="color:#94A3B8">Sem dados no recorte</span>`;
+        return `<strong>${escapeHtml(c.name)}</strong><br/>${c.items.length} SH6 · Imp. 2025: ${fmtUSD(c.total2025)}<br/><span style="color:#94A3B8">Clique para detalhar</span>`;
+      }
+    },
+    toolbox: {
+      show: true, right: 8, top: 8, itemSize: 14,
+      feature: {
+        restore: { title: 'Restaurar zoom' },
+        saveAsImage: { title: 'Salvar imagem', pixelRatio: 2, name: 'radar-diversificacao-mapa' }
+      }
+    },
     geo: {
       map: 'world-atlas',
       roam: true,
-      zoom: 1.2,
-      itemStyle: { areaColor: '#f8fafc', borderColor: '#cbd5e1' },
-      emphasis: {
-        itemStyle: { areaColor: '#f1f5f9' },
-        label: { show: false }
-      }
+      zoom: 1.15,
+      scaleLimit: { min: 1, max: 12 },
+      itemStyle: { areaColor: '#FFFFFF', borderColor: '#CBD5E1', borderWidth: 0.6 },
+      emphasis: { itemStyle: { areaColor: '#E3EBF7' }, label: { show: false } },
+      select: { disabled: true },
+      // países com dados no recorte ficam levemente destacados
+      regions: Object.keys(byAtlas).map(id => ({ name: id, itemStyle: { areaColor: '#E8EEF8' } }))
     },
     series: pieSeries
   }, true);

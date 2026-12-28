@@ -1,7 +1,8 @@
 let rawData = [];
 let dimPaises = { reporters: {}, partners: {} };
+let dimPaisesStatus = { ok: false, error: null };
 
-// Funções auxiliares para traduzir códigos numéricos em nomes oficiais
+// Funções auxiliares para traduzir códigos numéricos em nomes
 function getReporterName(code) {
   const c = String(code).padStart(3, '0');
   return dimPaises.reporters[c]?.nome || `Código ${c}`;
@@ -17,6 +18,15 @@ function getReporterIso3(code) {
   return dimPaises.reporters[c]?.iso3 || '';
 }
 
+// Blocos/agregados (ex.: União Europeia) se sobrepõem aos países-membros
+function isGroupReporter(code) {
+  return !!dimPaises.reporters[String(code).padStart(3, '0')]?.is_group;
+}
+
+function isGroupPartner(code) {
+  return !!dimPaises.partners[String(code).padStart(3, '0')]?.is_group;
+}
+
 const SQL_REFERENCE = `-- Lê o arquivo único pré-agregado pelo Python
 SELECT
   LPAD(CAST(CD_CMD AS VARCHAR), 6, '0')      AS CD_CMD,
@@ -27,15 +37,23 @@ SELECT
   COALESCE(VL_FOB, 0)                        AS VL_FOB
 FROM 'fato_comercio_sh6.parquet';`;
 
-async function loadParquetData() {
-  // 1. Carrega dicionário de países (Reporters e Partners)
-  const dimResp = await fetch('./data/dim_paises.json');
-  if (dimResp.ok) {
-    dimPaises = await dimResp.json();
-    console.log('Dicionário dim_paises.json carregado!');
+async function loadDimPaises() {
+  try {
+    const resp = await fetch('./data/dim_paises.json', { cache: 'no-cache' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    dimPaises = await resp.json();
+    dimPaisesStatus = { ok: true, error: null };
+  } catch (err) {
+    dimPaisesStatus = { ok: false, error: String(err.message || err) };
+    console.warn('dim_paises.json indisponível:', err);
   }
+}
 
-  // 2. Carrega DuckDB-Wasm e o arquivo Parquet
+async function loadParquetData(onStatus = () => {}) {
+  onStatus('Carregando dicionário de países…');
+  await loadDimPaises();
+
+  onStatus('Iniciando o motor DuckDB-Wasm…');
   const duckdbModule = await import('https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.29.0/+esm');
   const bundle = await duckdbModule.selectBundle(duckdbModule.getJsDelivrBundles());
   const worker_url = URL.createObjectURL(
@@ -47,13 +65,15 @@ async function loadParquetData() {
   await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
   URL.revokeObjectURL(worker_url);
 
+  onStatus('Baixando a base Parquet…');
   const response = await fetch('./data/fato_comercio_sh6.parquet');
   if (!response.ok) {
-    throw new Error('Não foi possível encontrar ./data/fato_comercio_sh6.parquet');
+    throw new Error(`Não foi possível carregar ./data/fato_comercio_sh6.parquet (HTTP ${response.status}).`);
   }
   const buffer = await response.arrayBuffer();
   await db.registerFileBuffer('fato_comercio_sh6.parquet', new Uint8Array(buffer));
 
+  onStatus('Lendo os registros…');
   const conn = await db.connect();
   const result = await conn.query(SQL_REFERENCE);
 
