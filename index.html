@@ -41,6 +41,63 @@
       };
     </script>
     <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Diagnóstico de carga: mostra na tela de "Carregando" qualquer arquivo ausente ou com erro -->
+    <script>
+      (function () {
+        var errs = [];
+        function render() {
+          var box = document.getElementById("app-error");
+          var ov = document.getElementById("app-loading");
+          if (!box || !ov || ov.classList.contains("hidden") || !errs.length)
+            return;
+          box.classList.remove("hidden");
+          box.innerHTML =
+            '<p class="font-semibold text-rose-700 mb-1">Problema ao carregar o site:</p><ul class="list-disc pl-5 space-y-1 text-left">' +
+            errs
+              .map(function (e) {
+                return "<li>" + e + "</li>";
+              })
+              .join("") +
+            '</ul><p class="mt-3 text-slate-500">Confira se os arquivos estão nas pastas certas (css/ e js/) e se todos foram enviados ao GitHub. Depois use Ctrl+Shift+R.</p>';
+        }
+        function esc(s) {
+          return String(s).replace(/[&<>"]/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+          });
+        }
+        window.addEventListener(
+          "error",
+          function (e) {
+            var t = e.target;
+            var msg =
+              t && (t.src || t.href)
+                ? "Arquivo não encontrado: <code>" +
+                  esc(t.src || t.href) +
+                  "</code>"
+                : esc(e.message) +
+                  " <code>(" +
+                  esc((e.filename || "").split("/").pop()) +
+                  ":" +
+                  e.lineno +
+                  ")</code>";
+            errs.push(msg);
+            render();
+          },
+          true,
+        );
+        document.addEventListener("DOMContentLoaded", render);
+        setTimeout(function () {
+          var ov = document.getElementById("app-loading");
+          if (ov && !ov.classList.contains("hidden") && !errs.length) {
+            errs.push(
+              "A carga está demorando mais que o esperado. Abra o console (F12) para ver o motivo.",
+            );
+            render();
+          }
+        }, 25000);
+      })();
+    </script>
   </head>
   <body class="h-[100dvh] flex overflow-hidden">
     <!-- CARREGAMENTO / ERRO -->
